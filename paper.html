@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PIICON 2026 paper | Teerath Agrawal</title>
+  <meta name="description" content="Battery State of Charge Estimation Using EKF, Kalman-Bucy, and UKF. First-author paper, presented at the 12th IEEE Power India International Conference in Bhubaneswar.">
+  <meta property="og:title" content="PIICON 2026 paper | Teerath Agrawal">
+  <meta property="og:description" content="Battery State of Charge Estimation Using EKF, Kalman-Bucy, and UKF. First-author paper, presented at the 12th IEEE Power India International Conference in Bhubaneswar.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://teerath4.github.io/paper.html">
+  <meta property="og:image" content="https://teerath4.github.io/images/piicon_talk.webp">
+  <link rel="canonical" href="https://teerath4.github.io/paper.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sheet">
+    <div class="frame">
+      <div class="topbar">
+        <a class="name" href="index.html">Teerath Agrawal</a>
+        <a href="index.html">Back to all work</a>
+      </div>
+      <header class="header">
+        <div class="title-block">
+          <h1>Battery State of Charge Estimation Using EKF, Kalman-Bucy, and UKF</h1>
+          <p>First-author paper, presented at the 12th IEEE Power India International Conference in Bhubaneswar.</p>
+        </div>
+        <nav aria-label="On this page" class="pins">
+          <a href="#question">The question</a>
+          <a href="#method">The method</a>
+          <a href="#findings">Findings</a>
+          <a href="#conference">At the conference</a>
+          <a href="#cite">Read or cite it</a>
+        </nav>
+      </header>
+      <div class="hero">
+        <img alt="Teerath presenting the SOC estimation slide at PIICON 2026" height="842" src="images/piicon_talk.webp" width="1500"/>
+      </div>
+      <div class="section content">
+        <main>
+          <section id="question">
+            <h2>The question</h2>
+            <p>Several members of the Kalman family are used to estimate battery charge. Which one does best when everything else is held equal?</p>
+          </section>
+
+          <section id="method">
+            <h2>The method</h2>
+            <p>Three filters were built in MATLAB and Simulink and run under identical conditions: the extended Kalman filter, the Kalman–Bucy filter, and the unscented Kalman filter.</p>
+            <!-- TODO: Add the battery model and test profile used -->
+          </section>
+
+          <section id="findings">
+            <h2>Findings</h2>
+            <p>The unscented filter performed best, with an RMSE of 0.0181, a mean absolute error of 0.0038, and a correlation of 0.9944.</p>
+            <!-- TODO: Add picture, results figure from the paper -->
+          </section>
+
+          <section id="conference">
+            <h2>At the conference</h2>
+            <p>PIICON 2026 ran from 10 to 12 December at ITER, SOA University. I presented the paper in person.</p>
+            <figure>
+              <a class="zoom" href="images/piicon_title.webp"><img alt="Teerath at the podium beside the title slide" height="843" loading="lazy" src="images/piicon_title.webp" width="1500"/></a>
+              <figcaption>Opening the talk.</figcaption>
+            </figure>
+            <div class="pair">
+              <figure>
+                <a class="zoom" href="images/piicon_me.webp"><img alt="Teerath in front of the PIICON 2026 backdrop" height="1280" loading="lazy" src="images/piicon_me.webp" width="960"/></a>
+                <figcaption>At PIICON 2026, Bhubaneswar.</figcaption>
+              </figure>
+              <figure>
+                <a class="zoom" href="images/piicon_cert.webp"><img alt="Teerath receiving a conference certificate" height="980" loading="lazy" src="images/piicon_cert.webp" width="720"/></a>
+                <figcaption>Receiving the conference certificate.</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section id="cite">
+            <h2>Read or cite it</h2>
+            <p>T. Agrawal, Prabhakar M and P. Bhowmik, “Battery State of Charge Estimation Using EKF, Kalman-Bucy, and UKF,” 12th IEEE Power India International Conference (PIICON), Bhubaneswar, 2026.</p>
+            <!-- TODO: Add link or doi once it is online -->
+          </section>
+        </main>
+        <aside class="specs">
+          <h2>Specifications</h2>
+          <dl>
+            <div>
+              <dt>Venue</dt>
+              <dd>IEEE PIICON 2026, Bhubaneswar</dd>
+            </div>
+            <div>
+              <dt>Dates</dt>
+              <dd>10 to 12 December 2026</dd>
+            </div>
+            <div>
+              <dt>Role</dt>
+              <dd>First author and presenter</dd>
+            </div>
+            <div>
+              <dt>Co-authors</dt>
+              <dd>Prabhakar M, Pritam Bhowmik</dd>
+            </div>
+            <div>
+              <dt>Paper ID</dt>
+              <dd>947</dd>
+            </div>
+            <div>
+              <dt>Filters compared</dt>
+              <dd>EKF, Kalman–Bucy, UKF</dd>
+            </div>
+            <div>
+              <dt>Tools</dt>
+              <dd>MATLAB, Simulink</dd>
+            </div>
+            <div>
+              <dt>Best RMSE</dt>
+              <dd>0.0181, UKF</dd>
+            </div>
+            <div>
+              <dt>Correlation</dt>
+              <dd>0.9944</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+      <a class="next" href="ekf.html">Next: EKF on a four-cell pack</a>
+
+      <footer class="footer" id="contact">
+        <div class="footer-table">
+          <h2 class="wide">Write to me about roles or research</h2>
+          <a class="wide email" href="mailto:agrawalteerath@gmail.com">agrawalteerath@gmail.com</a>
+          <a class="left" href="https://www.linkedin.com/in/teerathagrawal04">LinkedIn</a>
+          <a href="https://github.com/teerath4">GitHub</a>
+          <span class="left">Drawn by T. Agrawal</span>
+          <span>Sheet 4 of 10</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

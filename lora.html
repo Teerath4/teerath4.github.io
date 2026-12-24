@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LoRa radio link | Teerath Agrawal</title>
+  <meta name="description" content="LoRa radio link between two ESP32s. A side task during my IIT Jammu internship, separate from the battery management work.">
+  <meta property="og:title" content="LoRa radio link | Teerath Agrawal">
+  <meta property="og:description" content="LoRa radio link between two ESP32s. A side task during my IIT Jammu internship, separate from the battery management work.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://teerath4.github.io/lora.html">
+  <meta property="og:image" content="https://teerath4.github.io/images/ill_lora_wide.webp">
+  <link rel="canonical" href="https://teerath4.github.io/lora.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sheet">
+    <div class="frame">
+      <div class="topbar">
+        <a class="name" href="index.html">Teerath Agrawal</a>
+        <a href="index.html">Back to all work</a>
+      </div>
+      <header class="header">
+        <div class="title-block">
+          <h1>LoRa radio link between two ESP32s</h1>
+          <p>A side task during my IIT Jammu internship, separate from the battery management work.</p>
+        </div>
+        <nav aria-label="On this page" class="pins">
+          <a href="#task">The task</a>
+          <a href="#setup">The setup</a>
+          <a href="#done">What I did</a>
+        </nav>
+      </header>
+      <div class="hero">
+        <img alt="Illustration of two LoRa nodes sharing one battery" height="1008" src="images/ill_lora_wide.webp" width="1800"/>
+      </div>
+      <div class="section content">
+        <main>
+          <section id="task">
+            <h2>The task</h2>
+            <p>Get two microcontrollers talking over long-range radio on the bench. It was hands-on practice alongside the 12S design, and is not part of that system.</p>
+          </section>
+
+          <section id="setup">
+            <h2>The setup</h2>
+            <p>Each node pairs an ESP32 with an Ebyte E22 radio over SPI. A drone battery feeds both through a buck converter, because the radios need a steady supply with enough current to transmit.</p>
+            <figure>
+              <a class="zoom" href="images/img_13.jpg"><img alt="Two LoRa nodes wired up on a desk" height="1050" loading="lazy" src="images/img_13.jpg" width="1400"/></a>
+              <figcaption>Both nodes on the bench at IIT Jammu.</figcaption>
+            </figure>
+          </section>
+
+          <section id="done">
+            <h2>What I did</h2>
+            <p>Initialised the modules, configured SPI, sent packets from one node, and confirmed they arrived at range on the other.</p>
+            <!-- TODO: Add the range you reached -->
+          </section>
+        </main>
+        <aside class="specs">
+          <h2>Specifications</h2>
+          <dl>
+            <div>
+              <dt>Where</dt>
+              <dd>IIT Jammu, SPARC Lab</dd>
+            </div>
+            <div>
+              <dt>When</dt>
+              <dd>Summer 2026</dd>
+            </div>
+            <div>
+              <dt>Radios</dt>
+              <dd>2 × Ebyte E22-400T33S</dd>
+            </div>
+            <div>
+              <dt>Controllers</dt>
+              <dd>2 × ESP32</dd>
+            </div>
+            <div>
+              <dt>Interface</dt>
+              <dd>SPI</dd>
+            </div>
+            <div>
+              <dt>Power</dt>
+              <dd>Drone battery, buck converter</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+      <a class="next" href="barc.html">Next: six-pulse rectifier</a>
+
+      <footer class="footer" id="contact">
+        <div class="footer-table">
+          <h2 class="wide">Write to me about roles or research</h2>
+          <a class="wide email" href="mailto:agrawalteerath@gmail.com">agrawalteerath@gmail.com</a>
+          <a class="left" href="https://www.linkedin.com/in/teerathagrawal04">LinkedIn</a>
+          <a href="https://github.com/teerath4">GitHub</a>
+          <span class="left">Drawn by T. Agrawal</span>
+          <span>Sheet 9 of 10</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

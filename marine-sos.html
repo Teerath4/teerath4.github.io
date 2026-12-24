@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marine SOS device | Teerath Agrawal</title>
+  <meta name="description" content="Marine SOS device. An STM32 distress device for use at sea.">
+  <meta property="og:title" content="Marine SOS device | Teerath Agrawal">
+  <meta property="og:description" content="Marine SOS device. An STM32 distress device for use at sea.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://teerath4.github.io/marine-sos.html">
+  <meta property="og:image" content="https://teerath4.github.io/images/ill_marine_wide.webp">
+  <link rel="canonical" href="https://teerath4.github.io/marine-sos.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sheet">
+    <div class="frame">
+      <div class="topbar">
+        <a class="name" href="index.html">Teerath Agrawal</a>
+        <a href="index.html">Back to all work</a>
+      </div>
+      <header class="header">
+        <div class="title-block">
+          <h1>Marine SOS device</h1>
+          <p>An STM32 distress device for use at sea.</p>
+          <!-- TODO: Add one sentence on who it helps -->
+        </div>
+        <nav aria-label="On this page" class="pins">
+          <a href="#hardware">Hardware</a>
+          <a href="#tests">Bench checks</a>
+        </nav>
+      </header>
+      <div class="hero">
+        <img alt="Illustration of the marine SOS device with its lid off" height="1008" src="images/ill_marine_wide.webp" width="1800"/>
+      </div>
+      <div class="section content">
+        <main>
+          <!-- TODO: add section "The problem": What goes wrong at sea, and why existing options fall short -->
+
+          <!-- TODO: add section "How it works": What happens when someone triggers it, step by step; Add picture, block diagram or schematic -->
+
+          <section id="hardware">
+            <h2>Hardware</h2>
+            <p>I built two units. Each has a blue STM32 development board on perfboard, joined to an Ebyte E22-900T30D LoRa radio and an MPU6050 motion sensor. Three 18650 cells power it, and the box charges over USB-C.</p>
+            <!-- TODO: Confirm the gps module and stm32 model -->
+            <figure>
+              <a class="zoom" href="images/marine_inside.webp"><img alt="Inside the marine SOS device: radio, STM32 board, motion sensor and three cells" height="1010" loading="lazy" src="images/marine_inside.webp" width="670"/></a>
+              <figcaption>Inside the enclosure, with the lid off.</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom" href="images/marine_bench.webp"><img alt="Two marine SOS units open on a workbench" height="800" loading="lazy" src="images/marine_bench.webp" width="1060"/></a>
+              <figcaption>Two units on the bench during assembly.</figcaption>
+            </figure>
+          </section>
+
+          <!-- TODO: add section "Firmware": How the code is organised, and any low-power or timing work -->
+
+          <section id="tests">
+            <h2>Bench checks</h2>
+            <figure>
+              <a class="zoom" href="images/marine_test.webp"><img alt="A marine SOS unit next to a multimeter during checks" height="610" loading="lazy" src="images/marine_test.webp" width="890"/></a>
+              <figcaption>Checking the wiring with a multimeter.</figcaption>
+            </figure>
+            <!-- TODO: Where it was tested, the range, and what failed -->
+          </section>
+        </main>
+        <aside class="specs">
+          <h2>Specifications</h2>
+          <dl>
+            <!-- TODO: Role your role -->
+            <div>
+              <dt>Units built</dt>
+              <dd>2</dd>
+            </div>
+            <div>
+              <dt>Controller</dt>
+              <dd>STM32</dd>
+            </div>
+            <!-- TODO: Full model of the controller -->
+            <div>
+              <dt>Radio</dt>
+              <dd>Ebyte E22-900T30D, LoRa</dd>
+            </div>
+            <div>
+              <dt>Motion sensor</dt>
+              <dd>MPU6050</dd>
+            </div>
+            <div>
+              <dt>Battery</dt>
+              <dd>3 × 18650, 2200 mAh each</dd>
+            </div>
+            <div>
+              <dt>Charging</dt>
+              <dd>USB-C</dd>
+            </div>
+            <!-- TODO: Location gps module -->
+            <!-- TODO: Battery life hours -->
+            <!-- TODO: Range tested distance -->
+            <!-- TODO: Year year -->
+          </dl>
+        </aside>
+      </div>
+      <a class="next" href="pcb.html">Next: PCB design</a>
+
+      <footer class="footer" id="contact">
+        <div class="footer-table">
+          <h2 class="wide">Write to me about roles or research</h2>
+          <a class="wide email" href="mailto:agrawalteerath@gmail.com">agrawalteerath@gmail.com</a>
+          <a class="left" href="https://www.linkedin.com/in/teerathagrawal04">LinkedIn</a>
+          <a href="https://github.com/teerath4">GitHub</a>
+          <span class="left">Drawn by T. Agrawal</span>
+          <span>Sheet 7 of 10</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
