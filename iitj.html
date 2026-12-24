@@ -1081,6 +1081,7 @@
     .nav-links { gap: 16px; }
   }
 
+  @media (max-width: 600px) { .nav-inner { flex-wrap: wrap; height: auto; padding: 10px 16px; gap: 8px; } .nav-links { gap: 14px; } .nav-links a { font-size: 10px; letter-spacing: 0.04em; } }
 </style>
 </head>
 <body>
@@ -1108,7 +1109,7 @@
 <div class="module-desc">
 <p class="mission-line"><span class="amber">// org:</span> IIT Jammu · SPARC Lab · Dr. Sudhakar Modem · RISE UP Batch 2026</p>
 
-<p><span class="amber">BMS Design — Battery Specification &amp; IC Selection:</span> The primary deliverable was a complete BMS hardware design for the leg of a humanoid robot. Work began with power requirement analysis: the leg assembly comprises four brushless motors (2× hip, 1× knee, 1× ankle) using the EB6220 150KV BLDC, operating at 48V and drawing up to 60A continuous. Battery chemistry was evaluated across Li-ion, LiPo, and LFP options; <span class="hl">Li-ion was selected</span> for its superior energy density and discharge performance at sustained loads. Cell count was derived from the voltage requirement — 12S at 4.2V/cell gives a nominal 44.4V pack. The selected battery is the <span class="hl">GENX PRO+ 12S 30Ah</span> solid-state Li-ion pack.</p>
+<p><span class="amber">BMS Design — Battery Specification &amp; IC Selection:</span> The primary deliverable was a complete BMS hardware design for the leg of a humanoid robot. Work began with power requirement analysis: the leg assembly comprises four brushless motors (2× hip, 1× knee, 1× ankle) using the EB6220 150KV BLDC, operating at 48V and drawing up to 60A continuous. Battery chemistry was evaluated across Li-ion, LiPo, and LFP options; <span class="hl">Li-ion was selected</span> for its superior energy density and discharge performance at sustained loads. Cell count was derived from the voltage requirement — 12S at 3.7V/cell gives a 44.4V nominal pack (50.4V fully charged at 4.2V/cell). The selected battery is the <span class="hl">GENX PRO+ 12S 30Ah</span> solid-state Li-ion pack.</p>
 
 <p><span class="amber">BMS IC Selection &amp; Schematic Design:</span> BMS ICs from Texas Instruments (BQ76952 series) and Analog Devices (ADBMS6822, ADBMS6830B) were compared across protection features, balancing capability, communication interfaces, and availability of application literature. The <span class="hl">BQ7695202PFBR</span> was selected for its 16S-capable architecture, integrated charge pump for high-side NFET gate drive, built-in passive cell balancing, coulomb counting with dual digital filters, and nine NTC thermistor inputs for thermal monitoring. The schematic was designed around this IC: 12S cell tap inputs with RC filters (20Ω + 220nF per cell), a 1mΩ shunt resistor for current sensing, SPI communication pins, LDO circuit for external peripherals, and 6 thermistor inputs for pack-level thermal management.</p>
 
@@ -1165,7 +1166,7 @@
 <figcaption>// bq7695202 — ic schematic · 12s configuration</figcaption>
 </figure>
 <figure class="module-img">
-<img loading="lazy" src="images/img_12.png" alt="High-side NFET charge and discharge protection circuits"/>
+<img loading="lazy" src="images/img_12.webp" alt="High-side NFET charge and discharge protection circuits"/>
 <figcaption>// chg + dsg protection — 12× iaus300n08s5n012</figcaption>
 </figure>
 <figure class="module-img">
@@ -1177,7 +1178,7 @@
 </div>
 <footer>
 <span class="led"></span>
-   BUILD 2026.05 · DESIGNED &amp; BUILT BY T. AGRAWAL · ALL SYSTEMS NOMINAL
+   BUILD 2026.12 · DESIGNED &amp; BUILT BY T. AGRAWAL · ALL SYSTEMS NOMINAL
 </footer>
 <div aria-hidden="true" aria-label="Image viewer" aria-modal="true" class="lightbox" id="lightbox" role="dialog">
 <button aria-label="Close (Esc)" class="lightbox-close" type="button">×</button>

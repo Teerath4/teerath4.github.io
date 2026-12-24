@@ -1047,6 +1047,9 @@
   .proj-page-title { font-family: var(--mono); font-size: clamp(22px, 3.5vw, 40px); color: var(--text); text-transform: lowercase; letter-spacing: 0.02em; line-height: 1.2; }
   .proj-page-status { font-family: var(--mono); font-size: 11px; margin-top: 10px; }
 
+.pcb-split{grid-template-columns:1fr 1fr}@media (max-width:900px){.pcb-split{grid-template-columns:1fr}}
+  .pcb-split .module-img img { height: 560px; max-height: none; object-fit: contain; }
+  @media (max-width: 600px) { .nav-inner { flex-wrap: wrap; height: auto; padding: 10px 16px; gap: 8px; } .nav-links { gap: 14px; } .nav-links a { font-size: 10px; letter-spacing: 0.04em; } }
 </style>
 </head>
 <body>
@@ -1066,63 +1069,19 @@
 <div class="project-page-wrap">
 <a class="back-link" href="index.html">← back to portfolio</a>
 <div class="proj-page-header">
-<div class="proj-page-id">MOD_03 // PCB DESIGN / HARDWARE</div>
-<div class="proj-page-title">pcb design — 12v inverter & esp32-s3 dev board</div>
+<div class="proj-page-id">MOD_04 // PCB DESIGN / HARDWARE</div>
+<div class="proj-page-title">pcb design — esp32-s3 dev board</div>
 <div class="proj-page-status" style="color:var(--green);">COMPLETED · 2025–26</div>
 </div>
 <p style="font-size:14px;line-height:1.75;color:var(--text-dim);margin:28px 0 32px;">
-Two independent hardware projects built entirely in KiCad — covering schematic capture, component selection, and full manual routing. The objective across both: move beyond breadboard prototyping and understand every design decision that goes into a fabrication-ready PCB.
+An ESP32-S3 development board built entirely in KiCad — covering schematic capture, component selection, and full manual routing. The objective: move beyond breadboard prototyping and understand every design decision that goes into a fabrication-ready PCB.
 </p>
 
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;">
-
-  <!-- INVERTER COLUMN -->
-  <div>
-    <div style="font-size:11px;color:var(--amber);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border-bright);">// pcb 01 — 12v to 240v inverter</div>
-
-    <p style="font-size:13px;line-height:1.75;color:var(--text-dim);margin-bottom:14px;">
-      Designed a push-pull DC–AC inverter converting 12V DC to 240V AC via a centre-tapped transformer. Two <span style="color:var(--text);">IRF724 power MOSFETs</span> are driven by a <span style="color:var(--text);">555 timer oscillator</span>, with gate-drive resistors, a snubber network, and bootstrap capacitors placed to suppress switching transients.
-    </p>
-    <p style="font-size:13px;line-height:1.75;color:var(--text-dim);margin-bottom:14px;">
-      The transformer is mapped to a 5-pin through-hole footprint. Routed on two copper layers with high-current paths kept wide and short — a layout constraint that becomes apparent only when actively working around it to minimise resistive losses and inductive coupling.
-    </p>
-
-    <div style="background:var(--bg-card);border:1px solid var(--border);padding:16px;margin-bottom:20px;font-size:12px;">
-      <div style="color:var(--amber);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed var(--border-bright);">// specifications</div>
-      <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dotted var(--border);color:var(--text-dim);"><span style="color:var(--text-faint);">INPUT</span><span style="color:var(--text);">12V DC</span></div>
-      <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dotted var(--border);color:var(--text-dim);"><span style="color:var(--text-faint);">OUTPUT</span><span style="color:var(--text);">240V AC</span></div>
-      <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dotted var(--border);color:var(--text-dim);"><span style="color:var(--text-faint);">TOPOLOGY</span><span style="color:var(--text);">Push-Pull</span></div>
-      <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dotted var(--border);color:var(--text-dim);"><span style="color:var(--text-faint);">SWITCH</span><span style="color:var(--text);">IRF724 × 2</span></div>
-      <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dotted var(--border);color:var(--text-dim);"><span style="color:var(--text-faint);">DRIVER</span><span style="color:var(--text);">555 Timer OSC</span></div>
-      <div style="display:flex;justify-content:space-between;padding:5px 0;color:var(--text-dim);"><span style="color:var(--text-faint);">LAYERS</span><span style="color:var(--text);">2 (F.Cu + B.Cu)</span></div>
-    </div>
-
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-
-    <figure class="module-img" style="margin:0;">
-        <img
-            src="images/img_16.jpg"
-            alt="Inverter PCB layout in KiCad"
-            loading="lazy"
-        />
-        <figcaption>// inverter — pcb layout</figcaption>
-    </figure>
-
-    <figure class="module-img" style="margin:0;">
-        <img
-            src="images/img_17.jpg"
-            alt="Inverter PCB 3D render"
-            loading="lazy"
-        />
-        <figcaption>// inverter — 3d render</figcaption>
-    </figure>
-
-</div>
-  </div>
+<div class="pcb-split" style="display:grid;gap:40px;align-items:start;">
 
   <!-- ESP32 COLUMN -->
   <div>
-    <div style="font-size:11px;color:var(--amber);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border-bright);">// pcb 02 — esp32-s3 development board</div>
+    <div style="font-size:11px;color:var(--amber);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border-bright);">// esp32-s3 development board</div>
 
     <p style="font-size:13px;line-height:1.75;color:var(--text-dim);margin-bottom:14px;">
       Reverse-engineered the architecture of a standard ESP32-S3 development board and implemented it from scratch in KiCad. The objective was not novelty but comprehension — understanding every design decision embedded in a production-grade MCU carrier board. Autorouting was explicitly discarded; all traces were routed manually.
@@ -1142,14 +1101,16 @@ Two independent hardware projects built entirely in KiCad — covering schematic
       <div style="display:flex;justify-content:space-between;padding:5px 0;color:var(--text-dim);"><span style="color:var(--text-faint);">TOOL</span><span style="color:var(--text);">KiCad 10.0.3</span></div>
     </div>
 
+    </div>
+  <div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
       <figure class="module-img" style="margin:0;">
-        <img loading="lazy" src="images/img_10.png" alt="ESP32-S3 PCB layout in KiCad"/>
-        <figcaption>// esp32-s3 — pcb layout</figcaption>
+        <img loading="lazy" src="images/img_10.webp" alt="ESP32-S3 dev board 3D render"/>
+        <figcaption>// esp32-s3 — 3d render</figcaption>
       </figure>
       <figure class="module-img" style="margin:0;">
-        <img loading="lazy" src="images/img_15.jpg" alt="ESP32-S3 dev board 3D render"/>
-        <figcaption>// esp32-s3 — 3d render</figcaption>
+        <img loading="lazy" src="images/img_15.jpg" alt="ESP32-S3 PCB layout in KiCad"/>
+        <figcaption>// esp32-s3 — pcb layout</figcaption>
       </figure>
     </div>
   </div>
@@ -1159,8 +1120,6 @@ Two independent hardware projects built entirely in KiCad — covering schematic
 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:32px;padding-top:24px;border-top:1px dashed var(--border-bright);">
 <span class="tag">KiCad 10.0.3</span>
 <span class="tag">ESP32-S3-WROOM-1</span>
-<span class="tag">IRF724 MOSFET</span>
-<span class="tag">555 Timer</span>
 <span class="tag">LDO Regulator</span>
 <span class="tag">TVS Diode</span>
 <span class="tag">USB-C</span>
@@ -1169,12 +1128,11 @@ Two independent hardware projects built entirely in KiCad — covering schematic
 <span class="tag">2-Layer PCB</span>
 </div>
 
-iv>
 </section>
 </div>
 <footer>
 <span class="led"></span>
-   BUILD 2026.05 · DESIGNED &amp; BUILT BY T. AGRAWAL · ALL SYSTEMS NOMINAL
+   BUILD 2026.12 · DESIGNED &amp; BUILT BY T. AGRAWAL · ALL SYSTEMS NOMINAL
 </footer>
 <div aria-hidden="true" aria-label="Image viewer" aria-modal="true" class="lightbox" id="lightbox" role="dialog">
 <button aria-label="Close (Esc)" class="lightbox-close" type="button">×</button>

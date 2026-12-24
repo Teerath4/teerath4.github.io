@@ -1081,6 +1081,7 @@
     .nav-links { gap: 16px; }
   }
 
+  @media (max-width: 600px) { .nav-inner { flex-wrap: wrap; height: auto; padding: 10px 16px; gap: 8px; } .nav-links { gap: 14px; } .nav-links a { font-size: 10px; letter-spacing: 0.04em; } }
 </style>
 </head>
 <body>
@@ -1100,7 +1101,7 @@
 <div class="project-page-wrap">
 <a class="back-link" href="index.html">← back to portfolio</a>
 <div class="proj-page-header">
-<div class="proj-page-id">MOD_02 // POWER MANAGEMENT / IOT</div>
+<div class="proj-page-id">MOD_03 // POWER MANAGEMENT / IOT</div>
 <div class="proj-page-title">battery management system — iot + kalman</div>
 <div class="proj-page-status" style="color:var(--amber);">ACTIVE · 2025–PRESENT</div>
 </div>
@@ -1112,7 +1113,7 @@
 <p><span class="amber">Firmware:</span> The SOC estimation chain is hybrid by design. Raw voltage and current readings from the INA260 are first denoised by a 2-state bias-aware Kalman filter, which models both the sensor signal and its drift bias as state variables — this stabilises millivolt-level readings before they enter the SOC computation. Coulomb counting (∫I·dt) provides high short-term accuracy but drifts over time; an OCV–SOC lookup table provides a drift-free reference but is unreliable under load. These are fused as a weighted complement: SOC = 97% coulomb counting + 3% OCV lookup, combining fast dynamic response with slow drift correction. Final state is streamed to a Blynk IoT dashboard at 1 Hz over Wi-Fi — voltage, current, and SOC displayed on live gauges.</p>
 
 <p><span class="amber">Recognition:</span> Selected in the <span class="hl">Top 60 out of 900+ submissions</span> at the national ElectronicWings IoT + AI Project Design Challenge (DigiKey-sponsored, Dec 2025).</p>
-<p><span class="amber">Parallel research:</span> Alongside the hardware, I'm <span class="hl">first author</span> on a conference paper — <em>Battery State-of-Charge Estimation Using Kalman-Based Filters</em> — comparing Kalman Filter, Kalman–Bucy Filter, and Unscented Kalman Filter in MATLAB/Simulink under identical conditions. <span class="hl">UKF achieved the best results</span> with RMSE 0.0181, MAE 0.0038, and correlation 0.9944. Currently drafted, targeting conference submission. Next: AI-based SOC estimator and a journal-grade extension.</p>
+<p><span class="amber">Parallel research:</span> Alongside the hardware, I'm <span class="hl">first author</span> on a published conference paper — <em>Battery State-of-Charge Estimation Using Kalman-Based Filters</em> — comparing Kalman Filter, Kalman–Bucy Filter, and Unscented Kalman Filter in MATLAB/Simulink under identical conditions. <span class="hl">UKF achieved the best results</span> with RMSE 0.0181, MAE 0.0038, and correlation 0.9944. Published at <span class="hl">PIICON 2026, Bhubaneswar</span>. Follow-up work: an <a class="ext-link" href="ekf.html">extended Kalman filter tested on a real 4S pack</a>. Next: AI-based SOC estimator and a journal-grade extension.</p>
 <p class="ext-links">
 <a class="ext-link" href="https://www.electronicwings.com/users/TeerathAgrawal/projects/5943/battery-management-system-with-iot-using-kalman-filter" rel="noopener" target="_blank">→ View full project on ElectronicWings</a>
 </p>
@@ -1146,7 +1147,7 @@
 <div class="specs-label" style="margin-top:24px;">// recognition</div>
 <div class="spec-row"><span class="k">COMP.</span><span class="v">ElectronicWings IoT+AI</span></div>
 <div class="spec-row"><span class="k">RANK</span><span class="v">Top 60 / 900+</span></div>
-<div class="spec-row"><span class="k">PAPER</span><span class="v">1st author · drafted</span></div>
+<div class="spec-row"><span class="k">PAPER</span><span class="v">1st author · PIICON 2026</span></div>
 <div class="specs-label" style="margin-top:32px;">// signal chain</div><ul class="pipeline-list">
 <li><span class="step-num">01</span><span class="step-name">INA260 I²C sensing</span><span class="step-detail">Bidirectional V and I with 64-sample hardware averaging, 1.1 ms conversion</span></li>
 <li><span class="step-num">02</span><span class="step-name">2-state bias-aware Kalman filter</span><span class="step-detail">Sensor denoising with explicit bias estimation — removes electrical noise, corrects sensor drift, stabilizes millivolt-level readings before they enter the SOC chain</span></li>
@@ -1160,7 +1161,7 @@
 
 <figure class="module-img">
     <img
-        src="images/img_07.png"
+        src="images/img_07.webp"
         alt="BMS circuit diagram"
         loading="lazy"
     />
@@ -1169,7 +1170,7 @@
 
 <figure class="module-img">
     <img
-        src="images/img_05.png"
+        src="images/img_05.webp"
         alt="BMS hardware prototype on breadboard with ESP32-C6, INA260, 18650 cell, TP4056 charger"
         loading="lazy"
     />
@@ -1208,7 +1209,7 @@
 </div>
 <footer>
 <span class="led"></span>
-   BUILD 2026.05 · DESIGNED &amp; BUILT BY T. AGRAWAL · ALL SYSTEMS NOMINAL
+   BUILD 2026.12 · DESIGNED &amp; BUILT BY T. AGRAWAL · ALL SYSTEMS NOMINAL
 </footer>
 <div aria-hidden="true" aria-label="Image viewer" aria-modal="true" class="lightbox" id="lightbox" role="dialog">
 <button aria-label="Close (Esc)" class="lightbox-close" type="button">×</button>

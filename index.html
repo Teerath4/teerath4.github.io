@@ -1081,6 +1081,8 @@
     .nav-links { gap: 16px; }
   }
 
+  @media (min-width: 900px) { .cards-2 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .nav-inner { flex-wrap: wrap; height: auto; padding: 10px 16px; gap: 8px; } .nav-links { gap: 14px; } .nav-links a { font-size: 10px; letter-spacing: 0.04em; } }
 </style>
 </head>
 <body>
@@ -1168,7 +1170,7 @@
 </div>
 <div class="about-grid">
 <div class="about-photo">
-<img loading="lazy" src="images/img_01.png" alt="Teerath Agrawal at podium" />
+<img loading="lazy" src="images/img_01.webp" alt="Teerath Agrawal at podium" />
 <div class="about-photo-caption">// executive director, SEDS India</div>
 </div>
 <aside class="datasheet">
@@ -1180,6 +1182,7 @@
 <div class="datasheet-row"><span class="key">CGPA</span><span class="val">9.11</span></div>
 <div class="datasheet-row"><span class="key">FOCUS</span><span class="val">Embedded HW + FW</span></div>
 <div class="datasheet-row"><span class="key">TARGET</span><span class="val">Aerospace / Defence</span></div>
+<div class="datasheet-row"><span class="key">PAPER</span><span class="val">PIICON 2026</span></div>
 <div class="datasheet-row"><span class="key">AVAIL.</span><span class="val">Q1 2027</span></div>
 </aside>
 <div class="about-prose">
@@ -1187,7 +1190,7 @@
           A 4th-year <span class="hl">Electrical &amp; Computer Science Engineering</span> student at VIT Chennai, currently working across <span class="amber">embedded systems firmware and hardware development</span> with applications spanning <span class="amber">battery management systems</span>, <span class="amber">CanSats</span>, and <span class="amber">flight systems</span>.
         </p>
 <p>
-          Current focus areas include <span class="cyan">ARM Cortex-M based MCUs</span>, <span class="cyan">embedded Linux</span>, <span class="cyan">RTOS</span>, and <span class="cyan">PCB design</span> — moving from prototype-grade development toward register-level, production-grade firmware and hardware.
+          Current focus areas include <span class="cyan">ARM Cortex-M based MCUs</span>, <span class="cyan">embedded Linux</span>, and <span class="cyan">PCB design</span> — moving from prototype-grade development toward register-level, production-grade firmware and hardware.
         </p>
 <p>
           Focused on being at the forefront of technological advancement in the <span class="hl">aerospace and defence industry</span> — through contributions spanning embedded system design, firmware development, telemetry, digital filter design, and PCB design.
@@ -1204,12 +1207,26 @@
 <h2 class="section-title">projects</h2>
 <span class="section-rule"></span>
 </div>
-<div class="cards-grid">
-<a class="project-card" href="cansat.html">
-  <div class="card-thumb"><img src="images/img_26.png" alt="CanSat — Atmospheric Data Logging & Telemetry" loading="lazy"/></div>
+<div class="cards-grid cards-2">
+<a class="project-card" href="ekf.html">
+  <div class="card-thumb"><img src="images/ekf_board.webp" alt="Measurement board wired to an Arduino UNO Q" loading="lazy" style="object-position: 50% 28%;"/></div>
   <div class="card-body">
     <div class="card-meta">
       <span class="card-id">MOD_01</span>
+      <span class="card-cat">BATTERY / STATE ESTIMATION</span>
+      <span class="card-status" style="color:var(--green);">COMPLETED · 2026</span>
+    </div>
+    <h3 class="card-title">SOC Estimation — Extended Kalman Filter on a 4S Pack</h3>
+    <p class="card-desc">Per-cell EKF on a self-built 4S Li-ion test rig. Models identified from a 3-hour stepped discharge, then scored on held-out steps: 15.5 mAh RMSE against 47.6 mAh for OCV lookup alone.</p>
+    <div class="card-tags"><span class="tag">Extended Kalman Filter</span><span class="tag">Arduino UNO Q</span><span class="tag">ADS1115</span><span class="tag">ECM Identification</span><span class="tag">Python</span></div>
+    <div class="card-cta">view project <span class="card-arrow">→</span></div>
+  </div>
+</a>
+<a class="project-card" href="cansat.html">
+  <div class="card-thumb"><img src="images/img_26.webp" alt="CanSat — Atmospheric Data Logging & Telemetry" loading="lazy"/></div>
+  <div class="card-body">
+    <div class="card-meta">
+      <span class="card-id">MOD_02</span>
       <span class="card-cat">AVIONICS / TELEMETRY</span>
       <span class="card-status" style="color:var(--cyan);">FLIGHT_TESTED · 2025–26</span>
     </div>
@@ -1220,30 +1237,30 @@
   </div>
 </a>
 <a class="project-card" href="bms.html">
-  <div class="card-thumb"><img src="images/img_25.png" alt="Battery Management System — IoT + Kalman" loading="lazy"/></div>
+  <div class="card-thumb"><img src="images/img_25.webp" alt="Battery Management System — IoT + Kalman" loading="lazy"/></div>
   <div class="card-body">
     <div class="card-meta">
-      <span class="card-id">MOD_02</span>
+      <span class="card-id">MOD_03</span>
       <span class="card-cat">POWER MANAGEMENT / IOT</span>
       <span class="card-status" style="color:var(--amber);">ACTIVE · 2025–PRESENT</span>
     </div>
     <h3 class="card-title">Battery Management System — IoT + Kalman</h3>
-    <p class="card-desc">Single-cell BMS with hybrid SOC estimation: 2-state Kalman filter fused with coulomb counting and OCV lookup. Wi-Fi telemetry to Blynk dashboard. Top 60 / 900+ at ElectronicWings Challenge.</p>
+    <p class="card-desc">Single-cell BMS with hybrid SOC estimation: 2-state Kalman filter fused with coulomb counting and OCV lookup. Wi-Fi telemetry to Blynk dashboard. Top 60 / 900+ at ElectronicWings Challenge; related Kalman filter paper published at PIICON 2026.</p>
     <div class="card-tags"><span class="tag">ESP32-C6</span><span class="tag">INA260</span><span class="tag">Kalman Filter</span><span class="tag">Blynk IoT</span><span class="tag">SOC Estimation</span></div>
     <div class="card-cta">view project <span class="card-arrow">→</span></div>
   </div>
 </a>
 <a class="project-card" href="pcb.html">
-  <div class="card-thumb"><img src="images/img_18.webp" alt="PCB Design — 12V Inverter & ESP32-S3 Dev Board" loading="lazy"/></div>
+  <div class="card-thumb"><img src="images/img_18.webp" alt="PCB Design — ESP32-S3 Dev Board" loading="lazy"/></div>
   <div class="card-body">
     <div class="card-meta">
-      <span class="card-id">MOD_03</span>
+      <span class="card-id">MOD_04</span>
       <span class="card-cat">PCB DESIGN / HARDWARE</span>
       <span class="card-status" style="color:var(--green);">COMPLETED · 2025–26</span>
     </div>
-    <h3 class="card-title">PCB Design — 12V Inverter & ESP32-S3 Dev Board</h3>
-    <p class="card-desc">Two KiCad PCBs built from scratch: a push-pull 12V–240V inverter and a fully manually-routed ESP32-S3 dev board with USB-C, TVS protection, and 40+ GPIO breakout.</p>
-    <div class="card-tags"><span class="tag">KiCad</span><span class="tag">ESP32-S3</span><span class="tag">IRF724</span><span class="tag">555 Timer</span><span class="tag">Manual Routing</span><span class="tag">2-Layer PCB</span></div>
+    <h3 class="card-title">PCB Design — ESP32-S3 Dev Board</h3>
+    <p class="card-desc">Fully manually-routed ESP32-S3 dev board designed from scratch in KiCad, with USB-C, TVS protection, and 40+ GPIO breakout.</p>
+    <div class="card-tags"><span class="tag">KiCad</span><span class="tag">ESP32-S3</span><span class="tag">Manual Routing</span><span class="tag">2-Layer PCB</span></div>
     <div class="card-cta">view project <span class="card-arrow">→</span></div>
   </div>
 </a>
@@ -1260,7 +1277,7 @@
 </div>
 <div class="cards-grid">
 <a class="project-card" href="barc.html">
-  <div class="card-thumb"><img src="images/img_23.png" alt="Research Intern — BARC" loading="lazy" style="height: 30vh; width: 120%; object-fit: contain;"/></div>
+  <div class="card-thumb"><img src="images/img_23.webp" alt="Research Intern — BARC" loading="lazy" style="height: 30vh; width: 120%; object-fit: contain;"/></div>
   <div class="card-body">
     <div class="card-meta">
       <span class="card-id">EXP_01</span>
@@ -1304,7 +1321,7 @@
 <div class="lead-tag">// org_01</div>
 <div class="lead-role">executive director</div>
 <div class="lead-org">SEDS India · National Chapter Coordination</div>
-<div class="lead-period">2025 – 2026</div>
+<div class="lead-period">2025 – PRESENT</div>
 </div>
 <div class="lead-body">
 <p>National-level coordinator for Students for the Exploration and Development of Space (India). Coordinating across <span class="hl">10+ SEDS chapters nationwide</span> through structured communication and joint engagement initiatives.</p>
@@ -1320,7 +1337,7 @@
 <div class="lead-tag">// org_02</div>
 <div class="lead-role">member secretary</div>
 <div class="lead-org">Student Council · VIT Chennai</div>
-<div class="lead-period">2025 – 2026</div>
+<div class="lead-period">2025 – 2026 · TENURE COMPLETE</div>
 </div>
 <div class="lead-body">
 <p>Established feedback channels between students, faculty, and the Head of Department — resolved <span class="hl">5+ policy concerns</span>. Coordinated University Day and 2 campus events: logistics, scheduling, cross-departmental communication.</p>
@@ -1350,13 +1367,6 @@
 </div>
 <p class="progress-subhead">Currently learning &amp; building</p>
 <article class="progress-item">
-<div class="progress-name">FreeRTOS</div>
-<div class="progress-detail">Working through the Shawn Hymel / DigiKey lecture series — task scheduling, queues, semaphores. Next: port the CanSat firmware to FreeRTOS as the application project.</div>
-<div class="progress-meta">
-<span class="meta-tag">SOURCE</span> Shawn Hymel · DigiKey
-          </div>
-</article>
-<article class="progress-item">
 <div class="progress-name">Embedded C</div>
 <div class="progress-detail">Self-study course on ElectronicWings — sharpening register-level, production-grade firmware skills to move beyond Arduino-IDE abstractions.</div>
 <div class="progress-meta">
@@ -1365,9 +1375,9 @@
 </article>
 <article class="progress-item">
 <div class="progress-name">PCB Design / KiCad</div>
-<div class="progress-detail">First end-to-end KiCad project completed: inverter schematic → layout, referenced from a tutorial as a learning vehicle. Bridging breadboard prototyping into proper hardware design — footprint selection, DRC, routing, Gerber output.</div>
+<div class="progress-detail">ESP32-S3 dev board completed end to end, followed by the 12S BMS schematic at IIT Jammu. Building on footprint selection, DRC, routing, and Gerber output.</div>
 <div class="progress-meta">
-<span class="meta-tag">STATUS</span> First PCB done
+<span class="meta-tag">STATUS</span> Dev board done
           </div>
 </article>
 </div>
@@ -1378,16 +1388,8 @@
 </div>
 <p class="progress-subhead">On the build list</p>
 <article class="progress-item queued">
-<div class="progress-name">CanSat → FreeRTOS port</div>
-<div class="progress-detail">Refactor the CanSat avionics firmware onto FreeRTOS — separate tasks for IMU, baro, telemetry, and logging with proper inter-task communication.</div>
-</article>
-<article class="progress-item queued">
-<div class="progress-name">Bare-metal STM32 firmware</div>
-<div class="progress-detail">Move off ESP32/Arduino IDE for at least one project — STM32 with HAL-free, register-level C from the reference manual.</div>
-</article>
-<article class="progress-item queued">
 <div class="progress-name">AI-based SOC estimator</div>
-<div class="progress-detail">Extend the BMS research with a learned SOC model trained on simulated and measured cell data — comparison against the Kalman-filter family.</div>
+<div class="progress-detail">Extend the BMS research with a learned SOC model trained on simulated and measured cell data — comparison against the EKF and the wider Kalman-filter family.</div>
 </article>
 <article class="progress-item queued">
 <div class="progress-name">GitHub portfolio</div>
@@ -1409,7 +1411,7 @@
 <div class="cap-card">
 <div class="cap-head">// hardware</div>
 <ul class="cap-list">
-<li>ESP32, ARM-based MCUs</li>
+<li>ESP32, STM32, ARM-based MCUs</li>
 <li>IMU &amp; barometric sensors</li>
 <li>Current / voltage sensing</li>
 <li>PCB design (KiCad)</li>
@@ -1426,7 +1428,7 @@
 <div class="cap-card">
 <div class="cap-head">// signal_processing</div>
 <ul class="cap-list">
-<li>Kalman Filter</li>
+<li>Kalman Filter, EKF</li>
 <li>Madgwick Filter</li>
 <li>Complementary Filter</li>
 <li>Multi-rate sensor fusion</li>
@@ -1438,7 +1440,6 @@
 <li>C / C++ · Python</li>
 <li>MATLAB / Simulink</li>
 <li>Git · PlatformIO · Arduino IDE</li>
-<li>FreeRTOS <span style="color:var(--amber)">(learning)</span></li>
 </ul>
 </div>
 </div>
@@ -1466,7 +1467,7 @@
 </section>
 <footer>
 <span class="led"></span>
-   BUILD 2026.05 · DESIGNED &amp; BUILT BY T. AGRAWAL · ALL SYSTEMS NOMINAL
+   BUILD 2026.12 · DESIGNED &amp; BUILT BY T. AGRAWAL · ALL SYSTEMS NOMINAL
 </footer>
 <div aria-hidden="true" aria-label="Image viewer" aria-modal="true" class="lightbox" id="lightbox" role="dialog">
 <button aria-label="Close (Esc)" class="lightbox-close" type="button">×</button>
