@@ -37,56 +37,110 @@
           <a href="#limits">What it does not prove</a>
         </nav>
       </header>
-      <div class="hero">
-        <img alt="Illustration of the four-cell test rig and Arduino UNO Q" height="1008" src="images/ill_ekf_wide.webp" width="1800"/>
+      <div class="overview">
+        <div class="hero">
+          <img alt="Illustration of the four-cell test rig and Arduino UNO Q" height="1008" src="images/ill_ekf_wide.webp" width="1800"/>
+        </div>
+        <aside class="specs">
+          <h2>Specifications</h2>
+          <dl>
+            <div>
+              <dt>Pack</dt>
+              <dd>4S, 18650 cells</dd>
+            </div>
+            <div>
+              <dt>Protection board</dt>
+              <dd>HX-4S-F30A</dd>
+            </div>
+            <div>
+              <dt>ADC</dt>
+              <dd>ADS1115, 16-bit</dd>
+            </div>
+            <div>
+              <dt>Controller</dt>
+              <dd>Arduino UNO Q</dd>
+            </div>
+            <div>
+              <dt>Load</dt>
+              <dd>10 Ω, MOSFET-switched</dd>
+            </div>
+            <div>
+              <dt>Test run</dt>
+              <dd>2.95 h, 10 steps</dd>
+            </div>
+            <div>
+              <dt>Filter error</dt>
+              <dd>15.5 mAh RMSE</dd>
+            </div>
+            <div>
+              <dt>Lookup error</dt>
+              <dd>47.6 mAh RMSE</dd>
+            </div>
+            <div>
+              <dt>Guide</dt>
+              <dd>Dr. Pritam Bhowmik</dd>
+            </div>
+            <div>
+              <dt>Year</dt>
+              <dd>2026</dd>
+            </div>
+          </dl>
+        </aside>
       </div>
-      <div class="section content">
-        <main>
-          <section id="problem">
-            <h2>The problem</h2>
+      <main class="content">
+        <section id="problem">
+          <h2>The problem</h2>
+          <div class="text">
             <p>State of charge cannot be measured directly. Coulomb counting adds up current, so it never recovers from a wrong starting point. Voltage lookup only works when the cell is fully rested.</p>
             <p>An extended Kalman filter uses both. A battery model predicts the terminal voltage, and the gap between prediction and measurement corrects the charge estimate.</p>
-          </section>
+          </div>
+        </section>
 
-          <section id="rig">
-            <h2>The test rig</h2>
+        <section id="rig">
+          <h2>The test rig</h2>
+          <div class="text">
             <p>I built a 4S 18650 pack with a protection board, and a measurement board that reads four voltage taps through a 16-bit ADC. A MOSFET switches a 10 Ω load bank. An Arduino UNO Q samples at about 11 Hz, with its STM32 side driving the load and its Linux side logging and fitting.</p>
-            <div class="pair">
-              <figure>
-                <a class="zoom" href="images/ekf_top.webp"><img alt="Measurement board wired to an Arduino UNO Q" height="850" loading="lazy" src="images/ekf_top.webp" width="680"/></a>
-                <figcaption>Measurement board wired to the Arduino UNO Q.</figcaption>
-              </figure>
-              <figure>
-                <a class="zoom" href="images/ekf_bare.webp"><img alt="Measurement board before wiring" height="680" loading="lazy" src="images/ekf_bare.webp" width="475"/></a>
-                <figcaption>The same board before wiring.</figcaption>
-              </figure>
-            </div>
-            <figure>
-              <a class="zoom" href="images/ekf_side.webp"><img alt="Side view: four cell holders and protection board below, measurement board above" height="640" loading="lazy" src="images/ekf_side.webp" width="1260"/></a>
-              <figcaption>Two levels: cells and protection board below, load and measurement board above.</figcaption>
-            </figure>
-            <figure>
-              <a class="zoom" href="images/ekf_block.webp"><img alt="System block diagram" class="dark" height="738" loading="lazy" src="images/ekf_block.webp" width="1524"/></a>
-              <figcaption>How the pack, load, ADC and controller connect.</figcaption>
-            </figure>
-          </section>
+          </div>
+          <figure>
+            <a class="zoom" href="images/ekf_top_wide.webp"><img alt="Measurement board wired to an Arduino UNO Q" height="680" loading="lazy" src="images/ekf_top_wide.webp" width="850"/></a>
+            <figcaption>Measurement board wired to the Arduino UNO Q.</figcaption>
+          </figure>
+          <figure>
+            <a class="zoom" href="images/ekf_bare_wide.webp"><img alt="Measurement board before wiring" height="475" loading="lazy" src="images/ekf_bare_wide.webp" width="680"/></a>
+            <figcaption>The same board before wiring.</figcaption>
+          </figure>
+          <figure>
+            <a class="zoom" href="images/ekf_side.webp"><img alt="Side view: four cell holders and protection board below, measurement board above" height="640" loading="lazy" src="images/ekf_side.webp" width="1260"/></a>
+            <figcaption>Two levels: cells and protection board below, load and measurement board above.</figcaption>
+          </figure>
+          <figure>
+            <a class="zoom" href="images/ekf_block.webp"><img alt="System block diagram" class="dark" height="738" loading="lazy" src="images/ekf_block.webp" width="1524"/></a>
+            <figcaption>How the pack, load, ADC and controller connect.</figcaption>
+          </figure>
+        </section>
 
-          <section id="model">
-            <h2>The battery model</h2>
+        <section id="model">
+          <h2>The battery model</h2>
+          <div class="text">
             <p>A 2.95-hour discharge of 134 load bursts gave 536 cell fits. Each fit yields an open-circuit voltage, a series resistance, and one resistor-capacitor pair. Together they form tables that four independent filters read from.</p>
-            <figure>
-              <a class="zoom" href="images/ekf_run.webp"><img alt="Cell voltages and calculated current over the three-hour run" class="dark" height="1140" loading="lazy" src="images/ekf_run.webp" width="1800"/></a>
-              <figcaption>The full run: cell voltages between bursts, and the calculated current.</figcaption>
-            </figure>
-            <figure>
-              <a class="zoom" href="images/ekf_dash.webp"><img alt="Dashboard showing a pulse test on four cells" height="737" loading="lazy" src="images/ekf_dash.webp" width="1500"/></a>
-              <figcaption>The dashboard I built to run tests, showing a pulse from an earlier setup.</figcaption>
-            </figure>
-          </section>
+          </div>
+          <figure>
+            <a class="zoom" href="images/ekf_run.webp"><img alt="Cell voltages and calculated current over the three-hour run" class="dark" height="1140" loading="lazy" src="images/ekf_run.webp" width="1800"/></a>
+            <figcaption>The full run: cell voltages between bursts, and the calculated current.</figcaption>
+          </figure>
+          <figure>
+            <a class="zoom" href="images/ekf_dash.webp"><img alt="Dashboard showing a pulse test on four cells" class="whole" height="737" loading="lazy" src="images/ekf_dash.webp" width="1500"/></a>
+            <figcaption>The dashboard I built to run tests, showing a pulse from an earlier setup.</figcaption>
+          </figure>
+        </section>
 
-          <section id="results">
-            <h2>Results</h2>
-            <p class="chart-title">Error on held-out steps, in mAh. Lower is better.</p>
+        <section id="results">
+          <h2>Results</h2>
+          <div class="text">
+            <p>On held-out steps the filter reached 15.5 mAh RMSE, against 47.6 mAh for voltage lookup. Started 150 mAh wrong, coulomb counting stayed 150 mAh off while the filter came back to about 16.</p>
+            <p>About 22 hours later the same model predicted a fresh pulse to between 4.7 and 11.0 mV per cell, without refitting.</p>
+          </div>
+          <figure>
             <div class="chart">
               <svg viewbox="0 0 890 326" role="img" aria-label="Error in mAh for coulomb counting, voltage lookup and the Kalman filter in six test conditions">
                 <line stroke="#27405e" stroke-width="1" x1="50" x2="880" y1="290.0" y2="290.0"></line>
@@ -147,65 +201,21 @@
                 <text fill="#d9dee6" font-size="19" x="419" y="19">Kalman filter</text>
               </svg>
             </div>
-            <p>On held-out steps the filter reached 15.5 mAh RMSE, against 47.6 mAh for voltage lookup. Started 150 mAh wrong, coulomb counting stayed 150 mAh off while the filter came back to about 16.</p>
-            <p>About 22 hours later the same model predicted a fresh pulse to between 4.7 and 11.0 mV per cell, without refitting.</p>
-            <figure>
-              <a class="zoom" href="images/ekf_pulse.webp"><img alt="Measured and predicted voltage for a fresh pulse on four cells" class="dark" height="975" loading="lazy" src="images/ekf_pulse.webp" width="1430"/></a>
-              <figcaption>A fresh pulse against the prediction, cell by cell.</figcaption>
-            </figure>
-          </section>
+            <figcaption>Error on held-out steps, in mAh. Lower is better.</figcaption>
+          </figure>
+          <figure>
+            <a class="zoom" href="images/ekf_pulse.webp"><img alt="Measured and predicted voltage for a fresh pulse on four cells" class="dark" height="975" loading="lazy" src="images/ekf_pulse.webp" width="1430"/></a>
+            <figcaption>A fresh pulse against the prediction, cell by cell.</figcaption>
+          </figure>
+        </section>
 
-          <section id="limits">
-            <h2>What it does not prove</h2>
+        <section id="limits">
+          <h2>What it does not prove</h2>
+          <div class="text">
             <p>Current is calculated from pack voltage and load resistance, not measured, and the reference is a coulomb count of that same current. This shows consistency, not absolute accuracy. The next step is an independently measured reference.</p>
-          </section>
-        </main>
-        <aside class="specs">
-          <h2>Specifications</h2>
-          <dl>
-            <div>
-              <dt>Pack</dt>
-              <dd>4S, 18650 cells</dd>
-            </div>
-            <div>
-              <dt>Protection board</dt>
-              <dd>HX-4S-F30A</dd>
-            </div>
-            <div>
-              <dt>ADC</dt>
-              <dd>ADS1115, 16-bit</dd>
-            </div>
-            <div>
-              <dt>Controller</dt>
-              <dd>Arduino UNO Q</dd>
-            </div>
-            <div>
-              <dt>Load</dt>
-              <dd>10 Ω, MOSFET-switched</dd>
-            </div>
-            <div>
-              <dt>Test run</dt>
-              <dd>2.95 h, 10 steps</dd>
-            </div>
-            <div>
-              <dt>Filter error</dt>
-              <dd>15.5 mAh RMSE</dd>
-            </div>
-            <div>
-              <dt>Lookup error</dt>
-              <dd>47.6 mAh RMSE</dd>
-            </div>
-            <div>
-              <dt>Guide</dt>
-              <dd>Dr. Pritam Bhowmik</dd>
-            </div>
-            <div>
-              <dt>Year</dt>
-              <dd>2026</dd>
-            </div>
-          </dl>
-        </aside>
-      </div>
+          </div>
+        </section>
+      </main>
       <a class="next" href="cansat.html">Next: CanSat</a>
 
       <footer class="footer" id="contact">

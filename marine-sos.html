@@ -32,43 +32,13 @@
         </div>
         <nav aria-label="On this page" class="pins">
           <a href="#hardware">Hardware</a>
-          <a href="#tests">Bench checks</a>
+          <a href="#tests">Assembly and checks</a>
         </nav>
       </header>
-      <div class="hero">
-        <img alt="Illustration of the marine SOS device with its lid off" height="1008" src="images/ill_marine_wide.webp" width="1800"/>
-      </div>
-      <div class="section content">
-        <main>
-          <!-- TODO: add section "The problem": What goes wrong at sea, and why existing options fall short -->
-
-          <!-- TODO: add section "How it works": What happens when someone triggers it, step by step; Add picture, block diagram or schematic -->
-
-          <section id="hardware">
-            <h2>Hardware</h2>
-            <p>I developed the hardware and worked out the communication protocol that decides how the device behaves. I built two units. Each has a blue STM32 development board on perfboard, joined to an Ebyte E22-900T30D LoRa radio and an MPU6050 motion sensor. Three 18650 cells power it, and the box charges over USB-C.</p>
-            <!-- TODO: Confirm the gps module and stm32 model -->
-            <figure>
-              <a class="zoom" href="images/marine_inside.webp"><img alt="Inside the marine SOS device: radio, STM32 board, motion sensor and three cells" height="1010" loading="lazy" src="images/marine_inside.webp" width="670"/></a>
-              <figcaption>Inside the enclosure, with the lid off.</figcaption>
-            </figure>
-            <figure>
-              <a class="zoom" href="images/marine_bench.webp"><img alt="Two marine SOS units open on a workbench" height="800" loading="lazy" src="images/marine_bench.webp" width="1060"/></a>
-              <figcaption>Two units on the bench during assembly.</figcaption>
-            </figure>
-          </section>
-
-          <!-- TODO: add section "Firmware": How the code is organised, and any low-power or timing work -->
-
-          <section id="tests">
-            <h2>Bench checks</h2>
-            <figure>
-              <a class="zoom" href="images/marine_test.webp"><img alt="A marine SOS unit next to a multimeter during checks" height="610" loading="lazy" src="images/marine_test.webp" width="890"/></a>
-              <figcaption>Checking the wiring with a multimeter.</figcaption>
-            </figure>
-            <!-- TODO: Where it was tested, the range, and what failed -->
-          </section>
-        </main>
+      <div class="overview">
+        <div class="hero">
+          <img alt="Illustration of the marine SOS device with its lid off" height="1008" src="images/ill_marine_wide.webp" width="1800"/>
+        </div>
         <aside class="specs">
           <h2>Specifications</h2>
           <dl>
@@ -111,6 +81,41 @@
           </dl>
         </aside>
       </div>
+      <main class="content">
+        <!-- TODO: add section "The problem": What goes wrong at sea, and why existing options fall short -->
+
+        <!-- TODO: add section "How it works": What happens when someone triggers it, step by step; Add picture, block diagram or schematic -->
+
+        <section id="hardware" class="beside">
+          <div class="text">
+            <h2>Hardware</h2>
+            <p>I developed the hardware and worked out the communication protocol that decides how the device behaves. I built two units. Each has a blue STM32 development board on perfboard, joined to an Ebyte E22-900T30D LoRa radio and an MPU6050 motion sensor. Three 18650 cells power it, and the box charges over USB-C.</p>
+            <!-- TODO: Confirm the gps module and stm32 model -->
+          </div>
+          <figure>
+            <a class="zoom" href="images/marine_inside_wide.webp"><img alt="Inside the marine SOS device: radio, STM32 board, motion sensor and three cells" height="670" loading="lazy" src="images/marine_inside_wide.webp" width="1010"/></a>
+            <figcaption>Inside the enclosure, with the lid off.</figcaption>
+          </figure>
+        </section>
+
+        <!-- TODO: add section "Firmware": How the code is organised, and any low-power or timing work -->
+
+        <section id="tests">
+          <h2>Assembly and checks</h2>
+          <div class="text">
+            <p>I wired both units by hand on perfboard, then checked them on the bench with a multimeter.</p>
+            <!-- TODO: Where it was tested, the range, and what failed -->
+          </div>
+          <figure>
+            <a class="zoom" href="images/marine_bench.webp"><img alt="Two marine SOS units open on a workbench" height="800" loading="lazy" src="images/marine_bench.webp" width="1060"/></a>
+            <figcaption>Two units on the bench during assembly.</figcaption>
+          </figure>
+          <figure>
+            <a class="zoom" href="images/marine_test.webp"><img alt="A marine SOS unit next to a multimeter during checks" height="610" loading="lazy" src="images/marine_test.webp" width="890"/></a>
+            <figcaption>Checking the wiring with a multimeter.</figcaption>
+          </figure>
+        </section>
+      </main>
       <a class="next" href="pcb.html">Next: PCB design</a>
 
       <footer class="footer" id="contact">

@@ -35,30 +35,10 @@
           <a href="#done">What I did</a>
         </nav>
       </header>
-      <div class="hero">
-        <img alt="Illustration of two LoRa nodes sharing one battery" height="1008" src="images/ill_lora_wide.webp" width="1800"/>
-      </div>
-      <div class="section content">
-        <main>
-          <section id="task">
-            <h2>The task</h2>
-            <p>Get two microcontrollers talking over long-range radio on the bench. It was hands-on practice alongside the 12S design, and is not part of that system.</p>
-          </section>
-
-          <section id="setup">
-            <h2>The setup</h2>
-            <p>Each node pairs an ESP32 with an Ebyte E22 radio over SPI. A drone battery feeds both through a buck converter, because the radios need a steady supply with enough current to transmit.</p>
-            <figure>
-              <a class="zoom" href="images/img_13.jpg"><img alt="Two LoRa nodes wired up on a desk" height="1050" loading="lazy" src="images/img_13.jpg" width="1400"/></a>
-              <figcaption>Both nodes on the bench at IIT Jammu.</figcaption>
-            </figure>
-          </section>
-
-          <section id="done">
-            <h2>What I did</h2>
-            <p>Initialised the modules, configured SPI, sent packets from one node, and confirmed they arrived on the other. This was a bench test, so I did not measure range. On paper these radios reach about 15 km.</p>
-          </section>
-        </main>
+      <div class="overview">
+        <div class="hero">
+          <img alt="Illustration of two LoRa nodes sharing one battery" height="1008" src="images/ill_lora_wide.webp" width="1800"/>
+        </div>
         <aside class="specs">
           <h2>Specifications</h2>
           <dl>
@@ -93,6 +73,32 @@
           </dl>
         </aside>
       </div>
+      <main class="content">
+        <section id="task">
+          <h2>The task</h2>
+          <div class="text">
+            <p>Get two microcontrollers talking over long-range radio on the bench. It was hands-on practice alongside the 12S design, and is not part of that system.</p>
+          </div>
+        </section>
+
+        <section id="setup" class="beside">
+          <div class="text">
+            <h2>The setup</h2>
+            <p>Each node pairs an ESP32 with an Ebyte E22 radio over SPI. A drone battery feeds both through a buck converter, because the radios need a steady supply with enough current to transmit.</p>
+          </div>
+          <figure>
+            <a class="zoom" href="images/img_13.jpg"><img alt="Two LoRa nodes wired up on a desk" height="1050" loading="lazy" src="images/img_13.jpg" width="1400"/></a>
+            <figcaption>Both nodes on the bench at IIT Jammu.</figcaption>
+          </figure>
+        </section>
+
+        <section id="done">
+          <h2>What I did</h2>
+          <div class="text">
+            <p>Initialised the modules, configured SPI, sent packets from one node, and confirmed they arrived on the other. This was a bench test, so I did not measure range. On paper these radios reach about 15 km.</p>
+          </div>
+        </section>
+      </main>
       <a class="next" href="barc.html">Next: six-pulse rectifier</a>
 
       <footer class="footer" id="contact">
