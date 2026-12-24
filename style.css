@@ -118,7 +118,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--wire); outline-
 figure { margin: 28px 0 8px; }
 figure > a, figure > .chart { display: block; border: 1px solid var(--line); }
 figure > .chart { padding: 24px 20px 12px; }
+figure + p { margin-top: 24px; }
 figcaption { margin-top: 10px; color: var(--muted); font-size: 17px; }
+table { width: 100%; margin: 24px 0 8px; border-collapse: collapse; font-size: 20px; line-height: 1.3; }
+th, td { padding: 12px 14px; border: 1px solid var(--line); text-align: left; font-weight: 400; }
+thead th { color: var(--muted); font-size: 17px; }
+.best th, .best td { color: var(--heading); font-weight: 600; }
 .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 0 24px; }
 .pair img { height: 430px; object-fit: cover; }
 .dark { filter: invert(0.93) hue-rotate(180deg); }   /* turns a white diagram dark */
@@ -148,6 +153,9 @@ figcaption { margin-top: 10px; color: var(--muted); font-size: 17px; }
   .timeline li { padding-left: 22px; }
   .box { padding: 20px; }
   .section-title { font-size: 44px; }
+  table { font-size: 17px; }
+  thead th { font-size: 14px; }
+  th, td { padding: 10px 5px; }
   .hero.cropped img { height: 340px; }
 }
 
