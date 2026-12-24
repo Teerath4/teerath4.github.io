@@ -1,20 +1,20 @@
-// Opens a figure full size when it is clicked. Without JavaScript the link
-// simply opens the picture itself. Press Escape or click anywhere to close.
+// Click any picture or chart to see all of it, full screen.
+// Close with the button, the Escape key or a click anywhere.
+// Without JavaScript, a picture's link simply opens the file.
 const viewer = document.createElement('dialog');
 viewer.className = 'viewer';
-viewer.innerHTML = '<button type="button">Close</button><img alt="">';
+viewer.setAttribute('aria-label', 'Full picture');
+viewer.innerHTML = '<div class="viewer-picture"></div><button type="button">Close</button>';
 viewer.addEventListener('click', () => viewer.close());
 document.body.append(viewer);
 
-document.querySelectorAll('a.zoom').forEach((link) => {
-  link.addEventListener('click', (event) => {
+document.querySelectorAll('.zoom').forEach((item) => {
+  item.addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
-    const small = link.querySelector('img');
-    const big = viewer.querySelector('img');
-    big.src = link.href;
-    big.alt = small.alt;
-    big.className = small.className;
+    const picture = item.querySelector('img, svg').cloneNode(true);
+    picture.removeAttribute('loading');
+    viewer.querySelector('.viewer-picture').replaceChildren(picture);
     viewer.showModal();
   });
 });

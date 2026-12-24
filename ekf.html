@@ -39,7 +39,9 @@
       </header>
       <div class="overview">
         <div class="hero">
-          <img alt="Illustration of the four-cell test rig and Arduino UNO Q" height="1008" src="images/ill_ekf_wide.webp" width="1800"/>
+          <a class="zoom" href="images/ill_ekf_wide.webp">
+            <img alt="Illustration of the four-cell test rig and Arduino UNO Q" height="1008" src="images/ill_ekf_wide.webp" width="1800"/>
+          </a>
         </div>
         <aside class="specs">
           <h2>Specifications</h2>
@@ -90,130 +92,102 @@
       <main class="content">
         <section id="problem">
           <h2>The problem</h2>
-          <div class="text">
-            <p>State of charge cannot be measured directly. Coulomb counting adds up current, so it never recovers from a wrong starting point. Voltage lookup only works when the cell is fully rested.</p>
-            <p>An extended Kalman filter uses both. A battery model predicts the terminal voltage, and the gap between prediction and measurement corrects the charge estimate.</p>
-          </div>
+          <ul class="points">
+            <li>State of charge cannot be measured directly.</li>
+            <li>Coulomb counting adds up current, so it never recovers from a wrong starting point.</li>
+            <li>Voltage lookup only works when the cell is fully rested.</li>
+            <li>An extended Kalman filter uses both. The gap between predicted and measured voltage corrects the estimate.</li>
+          </ul>
         </section>
 
         <section id="rig">
           <h2>The test rig</h2>
-          <div class="text">
-            <p>I built a 4S 18650 pack with a protection board, and a measurement board that reads four voltage taps through a 16-bit ADC. A MOSFET switches a 10 Ω load bank. An Arduino UNO Q samples at about 11 Hz, with its STM32 side driving the load and its Linux side logging and fitting.</p>
-          </div>
+          <ul class="points">
+            <li>A 4S pack of 18650 cells, two of 2200 mAh and two of 1200 mAh, with a protection board and USB-C charging.</li>
+            <li>A measurement board reads four voltage taps through a 16-bit ADS1115.</li>
+            <li>A MOSFET switches a 10 Ω load bank on and off.</li>
+            <li>An Arduino UNO Q samples everything at about 11 Hz.</li>
+            <li>Its STM32 side takes the samples and drives the load.</li>
+            <li>Its Linux side logs the data and fits the battery model.</li>
+          </ul>
           <figure>
-            <a class="zoom" href="images/ekf_top_wide.webp"><img alt="Measurement board wired to an Arduino UNO Q" height="680" loading="lazy" src="images/ekf_top_wide.webp" width="850"/></a>
+            <a class="zoom" href="images/ekf_top_wide.webp">
+              <img alt="Measurement board wired to an Arduino UNO Q" height="680" loading="lazy" src="images/ekf_top_wide.webp" width="850"/>
+            </a>
             <figcaption>Measurement board wired to the Arduino UNO Q.</figcaption>
           </figure>
           <figure>
-            <a class="zoom" href="images/ekf_bare_wide.webp"><img alt="Measurement board before wiring" height="475" loading="lazy" src="images/ekf_bare_wide.webp" width="680"/></a>
+            <a class="zoom" href="images/ekf_bare_wide.webp">
+              <img alt="Measurement board before wiring" height="475" loading="lazy" src="images/ekf_bare_wide.webp" width="680"/>
+            </a>
             <figcaption>The same board before wiring.</figcaption>
           </figure>
           <figure>
-            <a class="zoom" href="images/ekf_side.webp"><img alt="Side view: four cell holders and protection board below, measurement board above" height="640" loading="lazy" src="images/ekf_side.webp" width="1260"/></a>
+            <a class="zoom" href="images/ekf_side.webp">
+              <img alt="Side view: four cell holders and protection board below, measurement board above" height="640" loading="lazy" src="images/ekf_side.webp" width="1260"/>
+            </a>
             <figcaption>Two levels: cells and protection board below, load and measurement board above.</figcaption>
           </figure>
           <figure>
-            <a class="zoom" href="images/ekf_block.webp"><img alt="System block diagram" class="dark" height="738" loading="lazy" src="images/ekf_block.webp" width="1524"/></a>
+            <a class="zoom" href="images/ekf_block.webp">
+              <img alt="System block diagram" class="dark" height="738" loading="lazy" src="images/ekf_block.webp" width="1524"/>
+            </a>
             <figcaption>How the pack, load, ADC and controller connect.</figcaption>
           </figure>
         </section>
 
         <section id="model">
           <h2>The battery model</h2>
-          <div class="text">
-            <p>A 2.95-hour discharge of 134 load bursts gave 536 cell fits. Each fit yields an open-circuit voltage, a series resistance, and one resistor-capacitor pair. Together they form tables that four independent filters read from.</p>
-          </div>
+          <ul class="points">
+            <li>I ran a 2.95-hour discharge in ten steps, made of 134 load bursts.</li>
+            <li>Across four cells, that gave 536 separate fits.</li>
+            <li>Each fit yields an open-circuit voltage, a series resistance and one resistor-capacitor pair.</li>
+            <li>The results became lookup tables against charge removed.</li>
+            <li>Four independent filters read from those tables, one per cell.</li>
+            <li>Each filter predicts from the current, then corrects itself from the measured voltage.</li>
+          </ul>
           <figure>
-            <a class="zoom" href="images/ekf_run.webp"><img alt="Cell voltages and calculated current over the three-hour run" class="dark" height="1140" loading="lazy" src="images/ekf_run.webp" width="1800"/></a>
+            <a class="zoom" href="images/ekf_run.webp">
+              <img alt="Cell voltages and calculated current over the three-hour run" class="dark" height="1140" loading="lazy" src="images/ekf_run.webp" width="1800"/>
+            </a>
             <figcaption>The full run: cell voltages between bursts, and the calculated current.</figcaption>
           </figure>
           <figure>
-            <a class="zoom" href="images/ekf_dash.webp"><img alt="Dashboard showing a pulse test on four cells" class="whole" height="737" loading="lazy" src="images/ekf_dash.webp" width="1500"/></a>
+            <a class="zoom" href="images/ekf_dash.webp">
+              <img alt="Dashboard showing a pulse test on four cells" class="whole" height="737" loading="lazy" src="images/ekf_dash.webp" width="1500"/>
+            </a>
             <figcaption>The dashboard I built to run tests, showing a pulse from an earlier setup.</figcaption>
           </figure>
         </section>
 
         <section id="results">
           <h2>Results</h2>
-          <div class="text">
-            <p>On held-out steps the filter reached 15.5 mAh RMSE, against 47.6 mAh for voltage lookup. Started 150 mAh wrong, coulomb counting stayed 150 mAh off while the filter came back to about 16.</p>
-            <p>About 22 hours later the same model predicted a fresh pulse to between 4.7 and 11.0 mV per cell, without refitting.</p>
-          </div>
+          <ul class="points">
+            <li>On steps it had never seen, the filter reached 15.5 mAh RMSE. Voltage lookup alone managed 47.6 mAh.</li>
+            <li>Started 150 mAh wrong, coulomb counting stayed 150 mAh off. The filter came back to about 16.</li>
+            <li>With a wrong start and a wrong current reading together, the filter’s error was 13 mAh against 157 for coulomb counting.</li>
+            <li>About 22 hours later, the same model predicted a fresh pulse to between 4.7 and 11.0 mV per cell, without refitting.</li>
+          </ul>
           <figure>
-            <div class="chart">
-              <svg viewbox="0 0 890 326" role="img" aria-label="Error in mAh for coulomb counting, voltage lookup and the Kalman filter in six test conditions">
-                <line stroke="#27405e" stroke-width="1" x1="50" x2="880" y1="290.0" y2="290.0"></line>
-                <text fill="#a9b4c2" font-size="17" text-anchor="end" x="42" y="296.0">0</text>
-                <line stroke="#27405e" stroke-width="1" x1="50" x2="880" y1="215.0" y2="215.0"></line>
-                <text fill="#a9b4c2" font-size="17" text-anchor="end" x="42" y="221.0">50</text>
-                <line stroke="#27405e" stroke-width="1" x1="50" x2="880" y1="140.0" y2="140.0"></line>
-                <text fill="#a9b4c2" font-size="17" text-anchor="end" x="42" y="146.0">100</text>
-                <line stroke="#27405e" stroke-width="1" x1="50" x2="880" y1="65.0" y2="65.0"></line>
-                <text fill="#a9b4c2" font-size="17" text-anchor="end" x="42" y="71.0">150</text>
-                <rect fill="#8a97a8" height="1" width="34" x="62" y="289"></rect>
-                <text fill="#d9dee6" font-size="17" text-anchor="middle" x="79" y="282">0</text>
-                <rect fill="#8db4f0" height="72.0" width="34" x="100" y="218.0"></rect>
-                <text fill="#d9dee6" font-size="17" text-anchor="middle" x="117" y="211.0">48</text>
-                <rect fill="#f2eda1" height="24.0" width="34" x="138" y="266.0"></rect>
-                <text fill="#d9dee6" font-size="17" text-anchor="middle" x="155" y="259.0">16</text>
-                <text fill="#d9dee6" font-size="18" text-anchor="middle" x="117" y="316">Nothing wrong</text>
-                <rect fill="#8a97a8" height="225.0" width="34" x="200" y="65.0"></rect>
-                <text fill="#d9dee6" font-size="17" text-anchor="middle" x="217" y="58.0">150</text>
-                <rect fill="#8db4f0" height="72.0" width="34" x="238" y="218.0"></rect>
-                <text fill="#d9dee6" font-size="17" text-anchor="middle" x="255" y="211.0">48</text>
-                <rect fill="#f2eda1" height="24.0" width="34" x="276" y="266.0"></rect>
-                <text fill="#d9dee6" font-size="17" text-anchor="middle" x="293" y="259.0">16</text>
-                <text fill="#d9dee6" font-size="18" text-anchor="middle" x="255" y="316">Start 150 high</text>
-                <rect fill="#8a97a8" height="225.0" width="34" x="338" y="65.0"></rect>
-                <text fill="#d9dee6" font-size="17" text-anchor="middle" x="355" y="58.0">150</text>
-                <rect fill="#8db4f0" height="72.0" width="34" x="376" y="218.0"></rect>
-                <text fill="#d9dee6" font-size="17" text-anchor="middle" x="393" y="211.0">48</text>
-                <rect fill="#f2eda1" height="24.0" width="34" x="414" y="266.0"></rect>
-                <text fill="#d9dee6" font-size="17" text-anchor="middle" x="431" y="259.0">16</text>
-                <text fill="#d9dee6" font-size="18" text-anchor="middle" x="393" y="316">Start 150 low</text>
-                <rect fill="#8a97a8" height="12.0" width="34" x="476" y="278.0"></rect>
-                <text fill="#d9dee6" font-size="17" text-anchor="middle" x="493" y="271.0">8</text>
-                <rect fill="#8db4f0" height="66.0" width="34" x="514" y="224.0"></rect>
-                <text fill="#d9dee6" font-size="17" text-anchor="middle" x="531" y="217.0">44</text>
-                <rect fill="#f2eda1" height="19.5" width="34" x="552" y="270.5"></rect>
-                <text fill="#d9dee6" font-size="17" text-anchor="middle" x="569" y="263.5">13</text>
-                <text fill="#d9dee6" font-size="18" text-anchor="middle" x="531" y="316">Current +3%</text>
-                <rect fill="#8a97a8" height="12.0" width="34" x="614" y="278.0"></rect>
-                <text fill="#d9dee6" font-size="17" text-anchor="middle" x="631" y="271.0">8</text>
-                <rect fill="#8db4f0" height="87.0" width="34" x="652" y="203.0"></rect>
-                <text fill="#d9dee6" font-size="17" text-anchor="middle" x="669" y="196.0">58</text>
-                <rect fill="#f2eda1" height="27.0" width="34" x="690" y="263.0"></rect>
-                <text fill="#d9dee6" font-size="17" text-anchor="middle" x="707" y="256.0">18</text>
-                <text fill="#d9dee6" font-size="18" text-anchor="middle" x="669" y="316">Current −3%</text>
-                <rect fill="#8a97a8" height="235.5" width="34" x="752" y="54.5"></rect>
-                <text fill="#d9dee6" font-size="17" text-anchor="middle" x="769" y="47.5">157</text>
-                <rect fill="#8db4f0" height="66.0" width="34" x="790" y="224.0"></rect>
-                <text fill="#d9dee6" font-size="17" text-anchor="middle" x="807" y="217.0">44</text>
-                <rect fill="#f2eda1" height="19.5" width="34" x="828" y="270.5"></rect>
-                <text fill="#d9dee6" font-size="17" text-anchor="middle" x="845" y="263.5">13</text>
-                <text fill="#d9dee6" font-size="18" text-anchor="middle" x="807" y="316">Both faults</text>
-                <rect fill="#8a97a8" height="16" width="16" x="50" y="4"></rect>
-                <text fill="#d9dee6" font-size="19" x="74" y="19">Coulomb counting</text>
-                <rect fill="#8db4f0" height="16" width="16" x="235" y="4"></rect>
-                <text fill="#d9dee6" font-size="19" x="259" y="19">Voltage lookup</text>
-                <rect fill="#f2eda1" height="16" width="16" x="395" y="4"></rect>
-                <text fill="#d9dee6" font-size="19" x="419" y="19">Kalman filter</text>
-              </svg>
-            </div>
+            <button aria-label="Expand the chart" class="zoom chart" type="button"> <svg aria-label="Error in mAh for coulomb counting, voltage lookup and the Kalman filter in six test conditions" role="img" viewbox="0 0 890 326"> <line stroke="#27405e" stroke-width="1" x1="50" x2="880" y1="290.0" y2="290.0"></line> <text fill="#a9b4c2" font-size="17" text-anchor="end" x="42" y="296.0">0</text> <line stroke="#27405e" stroke-width="1" x1="50" x2="880" y1="215.0" y2="215.0"></line> <text fill="#a9b4c2" font-size="17" text-anchor="end" x="42" y="221.0">50</text> <line stroke="#27405e" stroke-width="1" x1="50" x2="880" y1="140.0" y2="140.0"></line> <text fill="#a9b4c2" font-size="17" text-anchor="end" x="42" y="146.0">100</text> <line stroke="#27405e" stroke-width="1" x1="50" x2="880" y1="65.0" y2="65.0"></line> <text fill="#a9b4c2" font-size="17" text-anchor="end" x="42" y="71.0">150</text> <rect fill="#8a97a8" height="1" width="34" x="62" y="289"></rect> <text fill="#d9dee6" font-size="17" text-anchor="middle" x="79" y="282">0</text> <rect fill="#8db4f0" height="72.0" width="34" x="100" y="218.0"></rect> <text fill="#d9dee6" font-size="17" text-anchor="middle" x="117" y="211.0">48</text> <rect fill="#f2eda1" height="24.0" width="34" x="138" y="266.0"></rect> <text fill="#d9dee6" font-size="17" text-anchor="middle" x="155" y="259.0">16</text> <text fill="#d9dee6" font-size="18" text-anchor="middle" x="117" y="316">Nothing wrong</text> <rect fill="#8a97a8" height="225.0" width="34" x="200" y="65.0"></rect> <text fill="#d9dee6" font-size="17" text-anchor="middle" x="217" y="58.0">150</text> <rect fill="#8db4f0" height="72.0" width="34" x="238" y="218.0"></rect> <text fill="#d9dee6" font-size="17" text-anchor="middle" x="255" y="211.0">48</text> <rect fill="#f2eda1" height="24.0" width="34" x="276" y="266.0"></rect> <text fill="#d9dee6" font-size="17" text-anchor="middle" x="293" y="259.0">16</text> <text fill="#d9dee6" font-size="18" text-anchor="middle" x="255" y="316">Start 150 high</text> <rect fill="#8a97a8" height="225.0" width="34" x="338" y="65.0"></rect> <text fill="#d9dee6" font-size="17" text-anchor="middle" x="355" y="58.0">150</text> <rect fill="#8db4f0" height="72.0" width="34" x="376" y="218.0"></rect> <text fill="#d9dee6" font-size="17" text-anchor="middle" x="393" y="211.0">48</text> <rect fill="#f2eda1" height="24.0" width="34" x="414" y="266.0"></rect> <text fill="#d9dee6" font-size="17" text-anchor="middle" x="431" y="259.0">16</text> <text fill="#d9dee6" font-size="18" text-anchor="middle" x="393" y="316">Start 150 low</text> <rect fill="#8a97a8" height="12.0" width="34" x="476" y="278.0"></rect> <text fill="#d9dee6" font-size="17" text-anchor="middle" x="493" y="271.0">8</text> <rect fill="#8db4f0" height="66.0" width="34" x="514" y="224.0"></rect> <text fill="#d9dee6" font-size="17" text-anchor="middle" x="531" y="217.0">44</text> <rect fill="#f2eda1" height="19.5" width="34" x="552" y="270.5"></rect> <text fill="#d9dee6" font-size="17" text-anchor="middle" x="569" y="263.5">13</text> <text fill="#d9dee6" font-size="18" text-anchor="middle" x="531" y="316">Current +3%</text> <rect fill="#8a97a8" height="12.0" width="34" x="614" y="278.0"></rect> <text fill="#d9dee6" font-size="17" text-anchor="middle" x="631" y="271.0">8</text> <rect fill="#8db4f0" height="87.0" width="34" x="652" y="203.0"></rect> <text fill="#d9dee6" font-size="17" text-anchor="middle" x="669" y="196.0">58</text> <rect fill="#f2eda1" height="27.0" width="34" x="690" y="263.0"></rect> <text fill="#d9dee6" font-size="17" text-anchor="middle" x="707" y="256.0">18</text> <text fill="#d9dee6" font-size="18" text-anchor="middle" x="669" y="316">Current −3%</text> <rect fill="#8a97a8" height="235.5" width="34" x="752" y="54.5"></rect> <text fill="#d9dee6" font-size="17" text-anchor="middle" x="769" y="47.5">157</text> <rect fill="#8db4f0" height="66.0" width="34" x="790" y="224.0"></rect> <text fill="#d9dee6" font-size="17" text-anchor="middle" x="807" y="217.0">44</text> <rect fill="#f2eda1" height="19.5" width="34" x="828" y="270.5"></rect> <text fill="#d9dee6" font-size="17" text-anchor="middle" x="845" y="263.5">13</text> <text fill="#d9dee6" font-size="18" text-anchor="middle" x="807" y="316">Both faults</text> <rect fill="#8a97a8" height="16" width="16" x="50" y="4"></rect> <text fill="#d9dee6" font-size="19" x="74" y="19">Coulomb counting</text> <rect fill="#8db4f0" height="16" width="16" x="235" y="4"></rect> <text fill="#d9dee6" font-size="19" x="259" y="19">Voltage lookup</text> <rect fill="#f2eda1" height="16" width="16" x="395" y="4"></rect> <text fill="#d9dee6" font-size="19" x="419" y="19">Kalman filter</text> </svg> </button>
             <figcaption>Error on held-out steps, in mAh. Lower is better.</figcaption>
           </figure>
           <figure>
-            <a class="zoom" href="images/ekf_pulse.webp"><img alt="Measured and predicted voltage for a fresh pulse on four cells" class="dark" height="975" loading="lazy" src="images/ekf_pulse.webp" width="1430"/></a>
+            <a class="zoom" href="images/ekf_pulse.webp">
+              <img alt="Measured and predicted voltage for a fresh pulse on four cells" class="dark" height="975" loading="lazy" src="images/ekf_pulse.webp" width="1430"/>
+            </a>
             <figcaption>A fresh pulse against the prediction, cell by cell.</figcaption>
           </figure>
         </section>
 
         <section id="limits">
           <h2>What it does not prove</h2>
-          <div class="text">
-            <p>Current is calculated from pack voltage and load resistance, not measured, and the reference is a coulomb count of that same current. This shows consistency, not absolute accuracy. The next step is an independently measured reference.</p>
-          </div>
+          <ul class="points">
+            <li>Current is calculated from pack voltage and load resistance, not measured.</li>
+            <li>The reference is a coulomb count of that same current.</li>
+            <li>So the results show consistency, not absolute accuracy.</li>
+            <li>The next step is an independently measured reference.</li>
+          </ul>
         </section>
       </main>
       <a class="next" href="cansat.html">Next: CanSat</a>

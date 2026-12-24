@@ -39,7 +39,9 @@
       </header>
       <div class="overview">
         <div class="hero">
-          <img alt="Illustration of the CanSat stack, its parachute and its can" height="1008" src="images/ill_cansat_wide.webp" width="1800"/>
+          <a class="zoom" href="images/ill_cansat_wide.webp">
+            <img alt="Illustration of the CanSat stack, its parachute and its can" height="1008" src="images/ill_cansat_wide.webp" width="1800"/>
+          </a>
         </div>
         <aside class="specs">
           <h2>Specifications</h2>
@@ -86,53 +88,83 @@
       <main class="content">
         <section id="mission">
           <h2>The mission</h2>
-          <div class="text">
-            <p>Drop from a drone, descend under a parachute, sample the air and the motion, and send it all live to a ground station. I led the 15-person DhruvTaara team at SEDS VIT Chennai and built the avionics and firmware myself.</p>
-          </div>
+          <ul class="points">
+            <li>Fit a working satellite into the space of a drink can.</li>
+            <li>Release it from a drone and bring it down under a parachute.</li>
+            <li>Measure the air and its own motion all the way down.</li>
+            <li>Send everything live over LoRa to a web dashboard on the ground.</li>
+          </ul>
         </section>
 
         <section id="avionics" class="beside">
           <div class="text">
             <h2>Avionics</h2>
-            <p>An ESP32 board, a pressure and temperature sensor, a six-axis motion sensor and a LoRa radio, hand-soldered on perfboard because a breadboard would not survive the landing.</p>
+            <ul class="points">
+              <li>A LOLIN D32 board, built around an ESP32, runs the flight firmware.</li>
+              <li>A BMP280 measures pressure and temperature. An MPU6050 measures motion on six axes.</li>
+              <li>A LoRa radio sends telemetry at 433 MHz.</li>
+              <li>A 350 mAh LiPo powers it, with charging on board.</li>
+              <li>I soldered it on perfboard to save space, and because a breadboard would not survive the landing.</li>
+            </ul>
           </div>
           <figure>
-            <a class="zoom" href="images/img_02.jpg"><img alt="CanSat avionics on perfboard held in a hand" height="1000" loading="lazy" src="images/img_02.jpg" width="750"/></a>
+            <a class="zoom" href="images/img_02.jpg">
+              <img alt="CanSat avionics on perfboard held in a hand" height="1000" loading="lazy" src="images/img_02.jpg" width="750"/>
+            </a>
             <figcaption>Front of the board, with the sensors and LoRa radio.</figcaption>
           </figure>
           <figure>
-            <a class="zoom" href="images/img_21.jpg"><img alt="Hand-soldered back of the avionics board" height="1000" loading="lazy" src="images/img_21.jpg" width="750"/></a>
+            <a class="zoom" href="images/img_21.jpg">
+              <img alt="Hand-soldered back of the avionics board" height="1000" loading="lazy" src="images/img_21.jpg" width="750"/>
+            </a>
             <figcaption>Back of the board, soldered by hand.</figcaption>
           </figure>
           <figure>
-            <a class="zoom" href="images/img_22.jpg"><img alt="Assembled stack with the antenna attached" height="1000" loading="lazy" src="images/img_22.jpg" width="750"/></a>
+            <a class="zoom" href="images/img_22.jpg">
+              <img alt="Assembled stack with the antenna attached" height="1000" loading="lazy" src="images/img_22.jpg" width="750"/>
+            </a>
             <figcaption>The assembled stack, powered.</figcaption>
           </figure>
         </section>
 
         <section id="firmware">
           <h2>Firmware</h2>
-          <div class="text">
-            <p>Cheap sensors are noisy in free fall. A Madgwick filter tracks orientation at 100 Hz, a low-pass filter removes vibration, a moving average smooths altitude at 10 Hz, and outliers are dropped before anything is sent. Telemetry goes down at 5 Hz.</p>
-          </div>
+          <ul class="points">
+            <li>Cheap sensors are noisy in free fall, so the data is cleaned in stages before it is sent.</li>
+            <li>A Madgwick filter tracks orientation at 100 Hz and corrects gyro drift.</li>
+            <li>A low-pass filter removes vibration from the accelerometer.</li>
+            <li>A moving average smooths altitude at 10 Hz.</li>
+            <li>Sudden spikes are thrown out before transmission.</li>
+            <li>Attitude, pressure, temperature, altitude and descent rate go down at 5 Hz.</li>
+          </ul>
         </section>
 
         <section id="tests" class="beside">
           <div class="text">
             <h2>Field tests</h2>
-            <p>The first test dropped it from a drone and proved the parachute. The second held a continuous data stream over 500 m.</p>
+            <ul class="points">
+              <li>The first test dropped it from a drone.</li>
+              <li>The parachute, handmade from umbrella fabric, opened and brought it down under control.</li>
+              <li>The second test checked radio range, and held a continuous data stream over 500 m.</li>
+              <li>Afterwards I used the logs to plot how the air changed with altitude, and to judge how stable the can was.</li>
+            </ul>
           </div>
           <figure>
-            <a class="zoom" href="images/img_03.jpg"><img alt="Housing model, payload, parachute and ground station on a table" height="998" loading="lazy" src="images/img_03.jpg" width="1400"/></a>
+            <a class="zoom" href="images/img_03.jpg">
+              <img alt="Housing model, payload, parachute and ground station on a table" height="998" loading="lazy" src="images/img_03.jpg" width="1400"/>
+            </a>
             <figcaption>Housing, payload, parachute and ground station.</figcaption>
           </figure>
         </section>
 
         <section id="team">
           <h2>The team</h2>
-          <div class="text">
-            <p>I set the data format and screen layout for the ground station and the constraints for the housing. Teammates built both.</p>
-          </div>
+          <ul class="points">
+            <li>I led team DhruvTaara, 15 people at SEDS VIT Chennai.</li>
+            <li>The avionics and firmware were my own work.</li>
+            <li>For the ground station, I set the data format and screen layout. Teammates built it.</li>
+            <li>For the housing, I set the size limits and part placement. A teammate modelled it in SolidWorks.</li>
+          </ul>
         </section>
       </main>
       <a class="next" href="marine-sos.html">Next: marine SOS device</a>

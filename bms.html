@@ -38,7 +38,9 @@
       </header>
       <div class="overview">
         <div class="hero">
-          <img alt="Breadboard prototype with one 18650 cell" height="1600" src="images/img_20.jpg" width="1200"/>
+          <a class="zoom" href="images/img_20.jpg">
+            <img alt="Breadboard prototype with one 18650 cell" height="1600" src="images/img_20.jpg" width="1200"/>
+          </a>
         </div>
         <aside class="specs">
           <h2>Specifications</h2>
@@ -77,43 +79,63 @@
       <main class="content">
         <section id="why">
           <h2>Why I built it</h2>
-          <div class="text">
-            <p>Most student projects run on batteries nobody has characterised, so the first sign of trouble is the project dying. I wanted one cell that could tell you how it was doing.</p>
-          </div>
+          <ul class="points">
+            <li>Most student projects run on batteries nobody has characterised.</li>
+            <li>Real capacity, drain rate and remaining charge stay unknown until the project dies.</li>
+            <li>I wanted one ordinary 18650 cell that reports its own condition in real time.</li>
+            <li>The aim was serious battery measurement on a small, cheap board, readable from anywhere over Wi-Fi.</li>
+          </ul>
         </section>
 
         <section id="hardware" class="beside">
           <div class="text">
             <h2>Hardware</h2>
-            <p>An ESP32-C6 reads an INA260 power monitor over I²C, averaging 64 samples. A TP4056 charges the cell over USB-C, and a push-button switches a small load to show the current change live.</p>
+            <ul class="points">
+              <li>An ESP32-C6 runs everything and handles Wi-Fi.</li>
+              <li>An INA260 power monitor on I²C measures voltage, and current in both directions.</li>
+              <li>Each reading averages 64 samples, with a 1.1 ms conversion time.</li>
+              <li>A TP4056 charges the 1200 mAh cell over USB-C.</li>
+              <li>A push-button switches an LED load through 330 Ω, so the change in current shows up live.</li>
+            </ul>
           </div>
           <figure>
-            <a class="zoom" href="images/img_05.webp"><img alt="Circuit diagram with ESP32-C6, INA260, TP4056 and one cell" class="whole" height="886" loading="lazy" src="images/img_05.webp" width="1234"/></a>
+            <a class="zoom" href="images/img_05.webp">
+              <img alt="Circuit diagram with ESP32-C6, INA260, TP4056 and one cell" class="whole" height="886" loading="lazy" src="images/img_05.webp" width="1234"/>
+            </a>
             <figcaption>Circuit diagram.</figcaption>
           </figure>
         </section>
 
         <section id="firmware">
           <h2>Firmware</h2>
-          <div class="text">
-            <p>A two-state Kalman filter cleans the sensor readings and tracks their drift. Charge is then a blend: 97% coulomb counting for fast response, 3% voltage lookup to pull drift back slowly.</p>
-          </div>
+          <ul class="points">
+            <li>A two-state Kalman filter cleans the readings. It tracks the signal and the sensor’s drift separately.</li>
+            <li>Coulomb counting adds up current. It responds fast, but drifts over time.</li>
+            <li>A voltage lookup table does not drift, but is unreliable while the cell is under load.</li>
+            <li>The two are blended: 97% coulomb counting and 3% voltage lookup.</li>
+            <li>That keeps the fast response while slowly pulling the drift back out.</li>
+            <li>Voltage, current and charge go to a Blynk dashboard once a second.</li>
+          </ul>
           <figure>
-            <a class="zoom" href="images/img_06.jpg"><img alt="Blynk dashboard with current, charge and voltage gauges" class="whole" height="569" loading="lazy" src="images/img_06.jpg" width="1400"/></a>
+            <a class="zoom" href="images/img_06.jpg">
+              <img alt="Blynk dashboard with current, charge and voltage gauges" class="whole" height="569" loading="lazy" src="images/img_06.jpg" width="1400"/>
+            </a>
             <figcaption>The live dashboard, updated once a second.</figcaption>
           </figure>
           <figure>
-            <a class="zoom" href="images/img_19.jpg"><img alt="Serial monitor printing voltage, current and charge" class="whole" height="320" loading="lazy" src="images/img_19.jpg" width="1400"/></a>
+            <a class="zoom" href="images/img_19.jpg">
+              <img alt="Serial monitor printing voltage, current and charge" class="whole" height="320" loading="lazy" src="images/img_19.jpg" width="1400"/>
+            </a>
             <figcaption>The same values on the serial monitor.</figcaption>
           </figure>
         </section>
 
         <section id="recognition">
           <h2>Recognition</h2>
-          <div class="text">
-            <p>Selected in the top 60 of more than 900 entries in the ElectronicWings IoT and AI design challenge, sponsored by DigiKey, December 2025.</p>
-            <p><a href="https://www.electronicwings.com/users/TeerathAgrawal/projects/5943/battery-management-system-with-iot-using-kalman-filter">Full build on ElectronicWings</a></p>
-          </div>
+          <ul class="points">
+            <li>Top 60 of more than 900 entries in the national ElectronicWings IoT and AI design challenge, sponsored by DigiKey, December 2025.</li>
+            <li><a href="https://www.electronicwings.com/users/TeerathAgrawal/projects/5943/battery-management-system-with-iot-using-kalman-filter">Read the full build on ElectronicWings</a></li>
+          </ul>
         </section>
       </main>
       <a class="next" href="iitj.html">Next: 12S BMS for a robot leg</a>

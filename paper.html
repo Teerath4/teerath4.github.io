@@ -39,7 +39,9 @@
       </header>
       <div class="overview">
         <div class="hero keep-left">
-          <img alt="Teerath presenting the SOC estimation slide at PIICON 2026" height="842" src="images/piicon_talk.webp" width="1500"/>
+          <a class="zoom" href="images/piicon_talk.webp">
+            <img alt="Teerath presenting the SOC estimation slide at PIICON 2026" height="842" src="images/piicon_talk.webp" width="1500"/>
+          </a>
         </div>
         <aside class="specs">
           <h2>Specifications</h2>
@@ -86,20 +88,29 @@
       <main class="content">
         <section id="question">
           <h2>The question</h2>
-          <div class="text">
-            <p>Several members of the Kalman family are used to estimate battery charge. Which one does best when everything else is held equal?</p>
-          </div>
+          <ul class="points">
+            <li>A battery’s charge cannot be measured directly, so it has to be estimated.</li>
+            <li>Several members of the Kalman filter family are used for the job.</li>
+            <li>They differ in how they deal with a battery’s nonlinear behaviour.</li>
+            <li>The paper asks which one does best when everything else is held equal.</li>
+          </ul>
         </section>
 
         <section id="method" class="beside">
           <div class="text">
             <h2>The method</h2>
-            <p>Three filters were built in MATLAB and Simulink and run under identical conditions: the extended Kalman filter, the Kalman–Bucy filter, and the unscented Kalman filter.</p>
-            <p>A Simscape battery model supplies the true charge along with voltage, current and temperature. The same Gaussian noise is added to those signals before every filter sees them, and all three share the same starting conditions and noise settings.</p>
-            <p>The battery cycles between about 30% and 90% charge. Each filter starts with a wrong guess, 80% when the truth is 50%, so the test also shows how quickly it recovers.</p>
+            <ul class="points">
+              <li>Three filters were built in MATLAB and Simulink: extended, Kalman–Bucy and unscented.</li>
+              <li>A Simscape battery model supplies the true charge, voltage, current and temperature.</li>
+              <li>The same Gaussian noise is added to the signals before any filter sees them.</li>
+              <li>All three share the same starting conditions and noise settings.</li>
+              <li>The battery cycles between about 30% and 90% charge. Each filter starts at 80% when the truth is 50%.</li>
+            </ul>
           </div>
           <figure>
-            <a class="zoom" href="images/paper_model.webp"><img alt="Simulation block diagram: battery, sensors, added noise, and the three filters producing an estimated charge" class="dark" height="453" loading="lazy" src="images/paper_model.webp" width="1510"/></a>
+            <a class="zoom" href="images/paper_model.webp">
+              <img alt="Simulation block diagram: battery, sensors, added noise, and the three filters producing an estimated charge" class="dark" height="453" loading="lazy" src="images/paper_model.webp" width="1510"/>
+            </a>
             <figcaption>The simulation: battery, sensors, added noise, then the three filters.</figcaption>
           </figure>
         </section>
@@ -107,7 +118,12 @@
         <section id="findings" class="beside">
           <div class="text">
             <h2>Findings</h2>
-            <p>The unscented filter performed best. Against the extended filter it cut RMSE by about 32% and mean absolute error by about 62%. The extended and Kalman–Bucy filters were almost level. The unscented filter's accuracy costs more computation.</p>
+            <ul class="points">
+              <li>The unscented filter was the most accurate on every measure.</li>
+              <li>Against the extended filter, it cut RMSE by about 32% and mean absolute error by about 62%.</li>
+              <li>The extended and Kalman–Bucy filters were almost level.</li>
+              <li>The unscented filter’s accuracy costs more computation.</li>
+            </ul>
             <table>
               <thead>
                 <tr><th scope="col">Filter</th><th scope="col">RMSE</th><th scope="col">Mean absolute error</th><th scope="col">Correlation</th></tr>
@@ -120,7 +136,9 @@
             </table>
           </div>
           <figure>
-            <a class="zoom" href="images/paper_results.webp"><img alt="Six plots: real and estimated charge for the EKF, Kalman–Bucy filter and UKF, with the error of each below" class="dark" height="552" loading="lazy" src="images/paper_results.webp" width="1111"/></a>
+            <a class="zoom" href="images/paper_results.webp">
+              <img alt="Six plots: real and estimated charge for the EKF, Kalman–Bucy filter and UKF, with the error of each below" class="dark" height="552" loading="lazy" src="images/paper_results.webp" width="1111"/>
+            </a>
             <figcaption>Top: real and estimated charge for each filter. Bottom: the error.</figcaption>
           </figure>
         </section>
@@ -128,28 +146,39 @@
         <section id="conference" class="beside">
           <div class="text">
             <h2>At the conference</h2>
-            <p>PIICON 2026 ran from 10 to 12 December at ITER, SOA University. I presented the paper in person.</p>
+            <ul class="points">
+              <li>PIICON 2026 is the 12th IEEE Power India International Conference.</li>
+              <li>It ran from 10 to 12 December at ITER, SOA University, Bhubaneswar.</li>
+              <li>I am the first author, and presented the paper in person.</li>
+              <li>My co-authors are Prabhakar M and Pritam Bhowmik.</li>
+            </ul>
           </div>
           <figure>
-            <a class="zoom" href="images/piicon_title.webp"><img alt="Teerath at the podium beside the title slide" height="843" loading="lazy" src="images/piicon_title.webp" width="1500"/></a>
+            <a class="zoom" href="images/piicon_title.webp">
+              <img alt="Teerath at the podium beside the title slide" height="843" loading="lazy" src="images/piicon_title.webp" width="1500"/>
+            </a>
             <figcaption>Opening the talk.</figcaption>
           </figure>
           <figure>
-            <a class="zoom" href="images/piicon_me.webp"><img alt="Teerath in front of the PIICON 2026 backdrop" height="1280" loading="lazy" src="images/piicon_me.webp" width="960"/></a>
+            <a class="zoom" href="images/piicon_me.webp">
+              <img alt="Teerath in front of the PIICON 2026 backdrop" height="1280" loading="lazy" src="images/piicon_me.webp" width="960"/>
+            </a>
             <figcaption>At PIICON 2026, Bhubaneswar.</figcaption>
           </figure>
           <figure>
-            <a class="zoom" href="images/piicon_cert.webp"><img alt="Teerath receiving a conference certificate" height="980" loading="lazy" src="images/piicon_cert.webp" width="720"/></a>
+            <a class="zoom" href="images/piicon_cert.webp">
+              <img alt="Teerath receiving a conference certificate" height="980" loading="lazy" src="images/piicon_cert.webp" width="720"/>
+            </a>
             <figcaption>Receiving the conference certificate.</figcaption>
           </figure>
         </section>
 
         <section id="cite">
           <h2>Read or cite it</h2>
-          <div class="text">
-            <p>T. Agrawal, Prabhakar M and P. Bhowmik, “Battery State of Charge Estimation Using EKF, Kalman-Bucy, and UKF,” 12th IEEE Power India International Conference (PIICON), Bhubaneswar, 2026.</p>
-            <!-- TODO: Add link or doi once it is online -->
-          </div>
+          <ul class="points">
+            <li>T. Agrawal, Prabhakar M and P. Bhowmik, “Battery State of Charge Estimation Using EKF, Kalman-Bucy, and UKF,” 12th IEEE Power India International Conference (PIICON), Bhubaneswar, 2026.</li>
+            <li>I later built an extended Kalman filter on real cells: <a href="ekf.html">see the four-cell pack</a>.</li>
+          </ul>
         </section>
       </main>
       <a class="next" href="ekf.html">Next: EKF on a four-cell pack</a>

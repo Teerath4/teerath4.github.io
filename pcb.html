@@ -37,7 +37,9 @@
       </header>
       <div class="overview">
         <div class="hero">
-          <img alt="Illustration of the ESP32-S3 development board" height="1008" src="images/ill_pcb_wide.webp" width="1800"/>
+          <a class="zoom" href="images/ill_pcb_wide.webp">
+            <img alt="Illustration of the ESP32-S3 development board" height="1008" src="images/ill_pcb_wide.webp" width="1800"/>
+          </a>
         </div>
         <aside class="specs">
           <h2>Specifications</h2>
@@ -76,29 +78,44 @@
       <main class="content">
         <section id="why">
           <h2>Why redraw a dev board</h2>
-          <div class="text">
-            <p>The aim was not something new. It was to learn why each part of a production board is there, so I rebuilt one from the schematic up in KiCad.</p>
-          </div>
+          <ul class="points">
+            <li>The aim was understanding, not novelty.</li>
+            <li>I took apart the design of a standard ESP32-S3 board and rebuilt it from the schematic up.</li>
+            <li>Every part on a production board is there for a reason. I wanted to know each one.</li>
+            <li>It moved me from breadboards to boards that are ready to manufacture.</li>
+          </ul>
         </section>
 
         <section id="schematic">
           <h2>What is on it</h2>
-          <div class="text">
-            <p>USB-C input with a TVS diode for static protection, a regulator from 5 V to 3.3 V, decoupling at every chip, boot and reset buttons, an addressable LED, and more than 40 pins broken out.</p>
-          </div>
+          <ul class="points">
+            <li>USB-C input at 5 V.</li>
+            <li>A TVS diode protects against static.</li>
+            <li>A regulator drops 5 V to the 3.3 V the chip needs.</li>
+            <li>Every chip has its own decoupling capacitors.</li>
+            <li>Boot and reset buttons, plus a WS2812B addressable LED.</li>
+            <li>More than 40 pins broken out to headers.</li>
+          </ul>
         </section>
 
         <section id="routing">
           <h2>Routing by hand</h2>
-          <div class="text">
-            <p>No autorouter. I reassigned pins several times to keep traces short and avoid swapping layers, and planned vias around clearance rules.</p>
-          </div>
+          <ul class="points">
+            <li>No autorouter: I drew every trace myself, on two layers.</li>
+            <li>I reassigned pins several times to keep traces short.</li>
+            <li>Fewer layer changes meant fewer vias.</li>
+            <li>I planned the remaining vias around clearance rules.</li>
+          </ul>
           <figure>
-            <a class="zoom" href="images/img_15.jpg"><img alt="ESP32-S3 board layout in KiCad" class="whole" height="1414" loading="lazy" src="images/img_15.jpg" width="974"/></a>
+            <a class="zoom" href="images/img_15.jpg">
+              <img alt="ESP32-S3 board layout in KiCad" class="whole" height="1414" loading="lazy" src="images/img_15.jpg" width="974"/>
+            </a>
             <figcaption>The layout in KiCad.</figcaption>
           </figure>
           <figure>
-            <a class="zoom" href="images/pcb_render.webp"><img alt="3D render of the board: LED, buttons and USB-C port" class="whole" height="705" loading="lazy" src="images/pcb_render.webp" width="562"/></a>
+            <a class="zoom" href="images/pcb_render.webp">
+              <img alt="3D render of the board: LED, buttons and USB-C port" class="whole" height="705" loading="lazy" src="images/pcb_render.webp" width="562"/>
+            </a>
             <figcaption>3D render: LED, buttons and USB-C port.</figcaption>
           </figure>
         </section>

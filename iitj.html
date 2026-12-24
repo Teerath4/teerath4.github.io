@@ -32,12 +32,15 @@
         <nav aria-label="On this page" class="pins">
           <a href="#need">What the leg needs</a>
           <a href="#ic">Choosing the chip</a>
+          <a href="#schematic">The schematic</a>
           <a href="#protection">Protection stage</a>
         </nav>
       </header>
       <div class="overview">
         <div class="hero diagram">
-          <img alt="Charge and discharge MOSFET protection schematic" class="dark" height="743" src="images/img_12.webp" width="1400"/>
+          <a class="zoom" href="images/img_12.webp">
+            <img alt="Charge and discharge MOSFET protection schematic" class="dark" height="743" src="images/img_12.webp" width="1400"/>
+          </a>
         </div>
         <aside class="specs">
           <h2>Specifications</h2>
@@ -80,27 +83,51 @@
       <main class="content">
         <section id="need">
           <h2>What the leg needs</h2>
-          <div class="text">
-            <p>Four brushless motors, two at the hip and one each at the knee and ankle, run at 48 V and draw up to 60 A. That led to a 12S lithium-ion pack: 44.4 V nominal, 50.4 V fully charged.</p>
-          </div>
+          <ul class="points">
+            <li>The leg has four brushless motors: two at the hip, one at the knee and one at the ankle.</li>
+            <li>They are EB6220 150 KV motors, running at 48 V and drawing up to 60 A continuously.</li>
+            <li>I compared lithium-ion, LiPo and LFP cells. Lithium-ion won on energy density and sustained discharge.</li>
+            <li>That led to a 12S, 30 Ah pack: 44.4 V nominal and 50.4 V fully charged.</li>
+          </ul>
         </section>
 
         <section id="ic" class="beside">
           <div class="text">
             <h2>Choosing the chip</h2>
-            <p>I compared battery monitors from Texas Instruments and Analog Devices on protection, balancing, interfaces and documentation. The BQ7695202 won: up to 16 cells, a built-in charge pump for high-side MOSFETs, passive balancing and nine thermistor inputs.</p>
+            <ul class="points">
+              <li>I compared Texas Instruments’ BQ76952 family with Analog Devices’ ADBMS6822 and ADBMS6830B.</li>
+              <li>The criteria were protection, balancing, interfaces and quality of documentation.</li>
+              <li>The BQ7695202 won. It handles up to 16 cells, so 12 fit with room to spare.</li>
+              <li>A built-in charge pump drives high-side MOSFETs directly.</li>
+              <li>It also balances cells, counts charge and reads up to nine thermistors.</li>
+            </ul>
           </div>
           <figure>
-            <a class="zoom" href="images/img_14.jpg"><img alt="BQ7695202 schematic in a 12S configuration" class="dark" height="1280" loading="lazy" src="images/img_14.jpg" width="1308"/></a>
+            <a class="zoom" href="images/img_14.jpg">
+              <img alt="BQ7695202 schematic in a 12S configuration" class="dark" height="1280" loading="lazy" src="images/img_14.jpg" width="1308"/>
+            </a>
             <figcaption>The BQ7695202 wired for twelve cells.</figcaption>
           </figure>
         </section>
 
+        <section id="schematic">
+          <h2>The schematic</h2>
+          <ul class="points">
+            <li>Every cell tap has its own RC filter: 20 Ω and 220 nF.</li>
+            <li>A 1 mΩ shunt resistor measures pack current.</li>
+            <li>Six thermistor inputs watch the temperature across the pack.</li>
+            <li>SPI pins connect to the main controller, and a regulator output powers external parts.</li>
+          </ul>
+        </section>
+
         <section id="protection">
           <h2>Protection stage</h2>
-          <div class="text">
-            <p>Twelve MOSFETs, six in the charge path and six in the discharge path, guard against over and under-voltage, over-current, short circuit and reverse polarity.</p>
-          </div>
+          <ul class="points">
+            <li>Twelve IAUS300N08S5N012 MOSFETs sit on the high side: six for charging and six for discharging.</li>
+            <li>They guard against over-voltage, under-voltage, over-current, short circuit and reverse polarity.</li>
+            <li>MMBT5401 transistors help drive the gates, and an FCX495TA handles pre-regulation.</li>
+            <li>I finished both sub-schematics and checked them against TI’s reference design.</li>
+          </ul>
         </section>
       </main>
       <a class="next" href="paper.html">Next: the PIICON paper</a>

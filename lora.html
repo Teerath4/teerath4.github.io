@@ -37,7 +37,9 @@
       </header>
       <div class="overview">
         <div class="hero">
-          <img alt="Illustration of two LoRa nodes sharing one battery" height="1008" src="images/ill_lora_wide.webp" width="1800"/>
+          <a class="zoom" href="images/ill_lora_wide.webp">
+            <img alt="Illustration of two LoRa nodes sharing one battery" height="1008" src="images/ill_lora_wide.webp" width="1800"/>
+          </a>
         </div>
         <aside class="specs">
           <h2>Specifications</h2>
@@ -76,27 +78,41 @@
       <main class="content">
         <section id="task">
           <h2>The task</h2>
-          <div class="text">
-            <p>Get two microcontrollers talking over long-range radio on the bench. It was hands-on practice alongside the 12S design, and is not part of that system.</p>
-          </div>
+          <ul class="points">
+            <li>Get two microcontrollers talking over long-range radio.</li>
+            <li>It was hands-on practice alongside my 12S battery design at IIT Jammu.</li>
+            <li>The two are separate. This link is not part of the battery system.</li>
+            <li>It gave me experience with real radio hardware, beyond schematics.</li>
+          </ul>
         </section>
 
         <section id="setup" class="beside">
           <div class="text">
             <h2>The setup</h2>
-            <p>Each node pairs an ESP32 with an Ebyte E22 radio over SPI. A drone battery feeds both through a buck converter, because the radios need a steady supply with enough current to transmit.</p>
+            <ul class="points">
+              <li>Two nodes, each an ESP32 with an Ebyte E22-400T33S radio.</li>
+              <li>The ESP32 controls the radio over SPI.</li>
+              <li>One drone battery powers both nodes.</li>
+              <li>A buck converter steps the voltage down and keeps it steady.</li>
+              <li>That matters because the radios draw a lot of current when they transmit.</li>
+            </ul>
           </div>
           <figure>
-            <a class="zoom" href="images/img_13.jpg"><img alt="Two LoRa nodes wired up on a desk" height="1050" loading="lazy" src="images/img_13.jpg" width="1400"/></a>
+            <a class="zoom" href="images/img_13.jpg">
+              <img alt="Two LoRa nodes wired up on a desk" height="1050" loading="lazy" src="images/img_13.jpg" width="1400"/>
+            </a>
             <figcaption>Both nodes on the bench at IIT Jammu.</figcaption>
           </figure>
         </section>
 
         <section id="done">
           <h2>What I did</h2>
-          <div class="text">
-            <p>Initialised the modules, configured SPI, sent packets from one node, and confirmed they arrived on the other. This was a bench test, so I did not measure range. On paper these radios reach about 15 km.</p>
-          </div>
+          <ul class="points">
+            <li>Initialised both modules and configured SPI.</li>
+            <li>Sent packets from one node and confirmed they arrived on the other.</li>
+            <li>This was a bench test, so I did not measure range.</li>
+            <li>On paper, these radios reach about 15 km.</li>
+          </ul>
         </section>
       </main>
       <a class="next" href="barc.html">Next: six-pulse rectifier</a>

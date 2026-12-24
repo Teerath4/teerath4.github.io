@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Marine SOS device | Teerath Agrawal</title>
-  <meta name="description" content="Marine SOS device. An STM32 distress device for use at sea.">
+  <meta name="description" content="Marine SOS device. When a boat starts to sink, it calls the boats around it for help. No phone signal needed.">
   <meta property="og:title" content="Marine SOS device | Teerath Agrawal">
-  <meta property="og:description" content="Marine SOS device. An STM32 distress device for use at sea.">
+  <meta property="og:description" content="Marine SOS device. When a boat starts to sink, it calls the boats around it for help. No phone signal needed.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://teerath4.github.io/marine-sos.html">
   <meta property="og:image" content="https://teerath4.github.io/images/ill_marine_wide.webp">
@@ -27,17 +27,23 @@
       <header class="header">
         <div class="title-block">
           <h1>Marine SOS device</h1>
-          <p>An STM32 distress device for use at sea.</p>
-          <!-- TODO: Add one sentence on who it helps -->
+          <p>When a boat starts to sink, it calls the boats around it for help. No phone signal needed.</p>
         </div>
         <nav aria-label="On this page" class="pins">
+          <a href="#problem">The problem</a>
+          <a href="#works">How it works</a>
           <a href="#hardware">Hardware</a>
+          <a href="#detect">Detecting distress</a>
+          <a href="#protocol">Radio protocol</a>
           <a href="#tests">Assembly and checks</a>
+          <a href="#status">Where it stands</a>
         </nav>
       </header>
       <div class="overview">
         <div class="hero">
-          <img alt="Illustration of the marine SOS device with its lid off" height="1008" src="images/ill_marine_wide.webp" width="1800"/>
+          <a class="zoom" href="images/ill_marine_wide.webp">
+            <img alt="Illustration of the marine SOS device with its lid off" height="1008" src="images/ill_marine_wide.webp" width="1800"/>
+          </a>
         </div>
         <aside class="specs">
           <h2>Specifications</h2>
@@ -52,15 +58,30 @@
             </div>
             <div>
               <dt>Controller</dt>
-              <dd>STM32</dd>
+              <dd>STM32F103C8T6</dd>
             </div>
-            <!-- TODO: Full model of the controller -->
             <div>
               <dt>Radio</dt>
               <dd>Ebyte E22-900T30D, LoRa</dd>
             </div>
             <div>
-              <dt>Motion sensor</dt>
+              <dt>Frequency</dt>
+              <dd>866.125 MHz</dd>
+            </div>
+            <div>
+              <dt>Range per hop</dt>
+              <dd>15 km target, not tested</dd>
+            </div>
+            <div>
+              <dt>Relay limit</dt>
+              <dd>10 hops</dd>
+            </div>
+            <div>
+              <dt>Position</dt>
+              <dd>u-blox NEO-M8L GPS</dd>
+            </div>
+            <div>
+              <dt>Tilt sensor</dt>
               <dd>MPU6050</dd>
             </div>
             <div>
@@ -71,9 +92,6 @@
               <dt>Charging</dt>
               <dd>USB-C</dd>
             </div>
-            <!-- TODO: Location gps module -->
-            <!-- TODO: Battery life hours -->
-            <!-- TODO: Range tested distance -->
             <div>
               <dt>Year</dt>
               <dd>2026</dd>
@@ -82,38 +100,113 @@
         </aside>
       </div>
       <main class="content">
-        <!-- TODO: add section "The problem": What goes wrong at sea, and why existing options fall short -->
+        <section id="problem">
+          <h2>The problem</h2>
+          <ul class="points">
+            <li>Coastal boats can be out of phone range when something goes wrong.</li>
+            <li>This device watches for flooding and dangerous tilt, and gives the crew an SOS button.</li>
+            <li>It needs no phone network or internet. Boats talk directly to each other over LoRa radio.</li>
+            <li>Every boat carries the same device. Whether it calls for help, helps or relays is decided on the spot.</li>
+          </ul>
+        </section>
 
-        <!-- TODO: add section "How it works": What happens when someone triggers it, step by step; Add picture, block diagram or schematic -->
+        <section id="works" class="beside">
+          <div class="text">
+            <h2>How it works</h2>
+            <ul class="points">
+              <li>A trigger sounds the buzzer, lights the LED and broadcasts a distress message with the boat’s GPS position.</li>
+              <li>Boats that hear it reply with their own position. Closer boats reply sooner, so replies are less likely to collide.</li>
+              <li>After ten seconds, the boat in distress picks the nearest boat to help, and the one closest to port to relay.</li>
+              <li>By design, the alert then hops from boat to boat toward the coast guard, up to ten times.</li>
+              <li>If nobody replies, it keeps calling. The gap between calls grows from 10 seconds to 3 minutes.</li>
+            </ul>
+          </div>
+          <figure>
+            <button aria-label="Expand the diagram" class="zoom chart" type="button"><svg aria-label="A boat in distress calls nearby boats. The nearest becomes the helper. The one closest to port relays the alert through other boats to the coast guard." role="img" viewbox="0 0 640 420"><defs><marker id="tip-c83434" markerheight="14" markerunits="userSpaceOnUse" markerwidth="14" orient="auto" refx="7" refy="4" viewbox="0 0 8 8"><path d="M0 0L8 4L0 8z" fill="#c83434"></path></marker><marker id="tip-7fc87f" markerheight="14" markerunits="userSpaceOnUse" markerwidth="14" orient="auto" refx="7" refy="4" viewbox="0 0 8 8"><path d="M0 0L8 4L0 8z" fill="#7fc87f"></path></marker><marker id="tip-8db4f0" markerheight="14" markerunits="userSpaceOnUse" markerwidth="14" orient="auto" refx="7" refy="4" viewbox="0 0 8 8"><path d="M0 0L8 4L0 8z" fill="#8db4f0"></path></marker></defs><rect fill="#0b2340" height="70" stroke="#c83434" stroke-width="2" width="160" x="10" y="170"></rect><text fill="#f2eda1" font-size="20" font-weight="600" text-anchor="middle" x="90.0" y="200">Boat A</text><text fill="#a9b4c2" font-size="17" text-anchor="middle" x="90.0" y="223">in distress</text><rect fill="#0b2340" height="70" stroke="#7fc87f" stroke-width="2" width="160" x="250" y="40"></rect><text fill="#f2eda1" font-size="20" font-weight="600" text-anchor="middle" x="330.0" y="70">Boat B</text><text fill="#a9b4c2" font-size="17" text-anchor="middle" x="330.0" y="93">nearest: helps</text><rect fill="#0b2340" height="70" stroke="#8db4f0" stroke-width="2" width="160" x="250" y="300"></rect><text fill="#f2eda1" font-size="20" font-weight="600" text-anchor="middle" x="330.0" y="330">Boat C</text><text fill="#a9b4c2" font-size="17" text-anchor="middle" x="330.0" y="353">relays</text><rect fill="#0b2340" height="70" stroke="#8db4f0" stroke-width="2" width="160" x="470" y="300"></rect><text fill="#f2eda1" font-size="20" font-weight="600" text-anchor="middle" x="550.0" y="330">Boat D</text><text fill="#a9b4c2" font-size="17" text-anchor="middle" x="550.0" y="353">passes it on</text><rect fill="#0b2340" height="70" stroke="#f2eda1" stroke-width="2" width="160" x="470" y="170"></rect><text fill="#f2eda1" font-size="20" font-weight="600" text-anchor="middle" x="550.0" y="200">Coast guard</text><text fill="#a9b4c2" font-size="17" text-anchor="middle" x="550.0" y="223">at port</text><path d="M120 168L246 82" fill="none" marker-end="url(#tip-c83434)" stroke="#c83434" stroke-width="2.5"></path><path d="M120 242L246 326" fill="none" marker-end="url(#tip-c83434)" stroke="#c83434" stroke-width="2.5"></path><path d="M246 104L160 166" fill="none" marker-end="url(#tip-7fc87f)" stroke="#7fc87f" stroke-width="2.5"></path><path d="M246 346L90 244" fill="none" marker-end="url(#tip-7fc87f)" stroke="#7fc87f" stroke-width="2.5"></path><path d="M412 335L466 335" fill="none" marker-end="url(#tip-8db4f0)" stroke="#8db4f0" stroke-dasharray="7 5" stroke-width="2.5"></path><path d="M550 298L550 244" fill="none" marker-end="url(#tip-8db4f0)" stroke="#8db4f0" stroke-dasharray="7 5" stroke-width="2.5"></path><text fill="#ff8a8a" font-size="17" text-anchor="middle" x="118" y="112">1 distress call</text><text fill="#7fc87f" font-size="17" text-anchor="start" x="262" y="150">2 replies, 3 roles</text><text fill="#8db4f0" font-size="17" text-anchor="middle" x="438" y="396">4 relay toward port (next step)</text></svg></button>
+            <figcaption>One boat calls, nearby boats reply, and each gets a role. Dashed links are still to be built.</figcaption>
+          </figure>
+        </section>
 
         <section id="hardware" class="beside">
           <div class="text">
             <h2>Hardware</h2>
-            <p>I developed the hardware and worked out the communication protocol that decides how the device behaves. I built two units. Each has a blue STM32 development board on perfboard, joined to an Ebyte E22-900T30D LoRa radio and an MPU6050 motion sensor. Three 18650 cells power it, and the box charges over USB-C.</p>
-            <!-- TODO: Confirm the gps module and stm32 model -->
+            <ul class="points">
+              <li>An STM32F103C8T6 “Blue Pill” reads the sensors, builds the messages and does the GPS maths.</li>
+              <li>An Ebyte E22-900T30D LoRa radio works at 866.125 MHz, and listens for a clear channel before it transmits.</li>
+              <li>A u-blox NEO-M8L supplies the position.</li>
+              <li>An MPU6050 measures tilt, and an analog sensor measures water level.</li>
+              <li>Three 18650 cells keep it running if the boat loses power. The box charges over USB-C.</li>
+            </ul>
           </div>
           <figure>
-            <a class="zoom" href="images/marine_inside_wide.webp"><img alt="Inside the marine SOS device: radio, STM32 board, motion sensor and three cells" height="670" loading="lazy" src="images/marine_inside_wide.webp" width="1010"/></a>
+            <a class="zoom" href="images/marine_inside_wide.webp">
+              <img alt="Inside the marine SOS device: radio, STM32 board, motion sensor and three cells" height="670" loading="lazy" src="images/marine_inside_wide.webp" width="1010"/>
+            </a>
             <figcaption>Inside the enclosure, with the lid off.</figcaption>
           </figure>
         </section>
 
-        <!-- TODO: add section "Firmware": How the code is organised, and any low-power or timing work -->
+        <section id="detect">
+          <h2>Detecting distress</h2>
+          <ul class="points">
+            <li>Tilt has to stay at 40° or more for two seconds, so a passing wave does not set it off.</li>
+            <li>Water above a set level triggers it straight away. That level still needs calibrating.</li>
+            <li>The SOS button works by hand, whatever the sensors say.</li>
+            <li>Sensors are read every 5 seconds, and every 1.5 seconds once tilt or water starts to rise.</li>
+          </ul>
+        </section>
+
+        <section id="protocol" class="beside">
+          <div class="text">
+            <h2>Radio protocol</h2>
+            <ul class="points">
+              <li>Messages are packed as raw bytes, 31 at most, to keep time on air short.</li>
+              <li>All four types share a 10-byte header: type, flags, message ID, vessel ID and time.</li>
+              <li>Each device remembers the last 32 messages for ten minutes, so it does not handle one twice.</li>
+              <li>Relays add their own ID to the message, which helps stop it going in circles.</li>
+            </ul>
+          </div>
+          <table>
+            <thead>
+              <tr><th scope="col">Message</th><th scope="col">What it does</th><th scope="col">Size</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Distress</th><td>Calls for help and gives the position</td><td>19 bytes</td></tr>
+              <tr><th scope="row">Reply</th><td>“I heard you, and I am here”</td><td>22 bytes</td></tr>
+              <tr><th scope="row">Dispatch</th><td>Tells one boat to help or relay</td><td>21 bytes</td></tr>
+              <tr><th scope="row">Relay</th><td>Carries the alert toward port</td><td>31 bytes</td></tr>
+            </tbody>
+          </table>
+        </section>
 
         <section id="tests">
           <h2>Assembly and checks</h2>
-          <div class="text">
-            <p>I wired both units by hand on perfboard, then checked them on the bench with a multimeter.</p>
-            <!-- TODO: Where it was tested, the range, and what failed -->
-          </div>
+          <ul class="points">
+            <li>I built two units, each wired by hand on perfboard.</li>
+            <li>I checked them on the bench with a multimeter.</li>
+          </ul>
           <figure>
-            <a class="zoom" href="images/marine_bench.webp"><img alt="Two marine SOS units open on a workbench" height="800" loading="lazy" src="images/marine_bench.webp" width="1060"/></a>
+            <a class="zoom" href="images/marine_bench.webp">
+              <img alt="Two marine SOS units open on a workbench" height="800" loading="lazy" src="images/marine_bench.webp" width="1060"/>
+            </a>
             <figcaption>Two units on the bench during assembly.</figcaption>
           </figure>
           <figure>
-            <a class="zoom" href="images/marine_test.webp"><img alt="A marine SOS unit next to a multimeter during checks" height="610" loading="lazy" src="images/marine_test.webp" width="890"/></a>
+            <a class="zoom" href="images/marine_test.webp">
+              <img alt="A marine SOS unit next to a multimeter during checks" height="610" loading="lazy" src="images/marine_test.webp" width="890"/>
+            </a>
             <figcaption>Checking the wiring with a multimeter.</figcaption>
           </figure>
+        </section>
+
+        <section id="status">
+          <h2>Where it stands</h2>
+          <ul class="points">
+            <li>Written in firmware v1.0: sensing, the distress call, replies, choosing roles, and forwarding relayed messages.</li>
+            <li>Next: finish assigning roles over the air, start the relay chain, and build the coast guard receiver.</li>
+            <li>The 15 km range per hop is a design target. It has not been tested at sea.</li>
+            <li>Water and tilt thresholds are starting values, to be tuned on a real boat.</li>
+          </ul>
         </section>
       </main>
       <a class="next" href="pcb.html">Next: PCB design</a>

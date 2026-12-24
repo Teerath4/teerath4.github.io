@@ -38,7 +38,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--wire); outline-
 
 /* ---------- Top of the page: title block with pins ---------- */
 .header { display: flex; flex-wrap: wrap; align-items: center; padding: 56px var(--pad); }
-.title-block { flex: 1 1 520px; padding: 36px 40px; border: 3px solid var(--line); background: var(--panel); }
+.title-block { flex: 1 1 520px; align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding: 36px 40px; border: 3px solid var(--line); background: var(--panel); }
 .title-block h1 { font-size: clamp(38px, 4.8vw, 62px); line-height: 1; font-weight: 700; }
 .title-block p { margin: 20px 0 0; font-size: 23px; line-height: 1.35; max-width: 44ch; }
 
@@ -99,8 +99,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--wire); outline-
 
 /* Picture on the left, specifications on the right */
 .overview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 2px solid var(--line); }
-.hero { position: relative; aspect-ratio: 4 / 3; min-width: 100%; border-right: 2px solid var(--line); }
-.hero img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+.hero::before { content: ""; display: block; padding-top: 75%; }   /* at least 4:3, taller if the table is */
+.hero { position: relative; border-right: 2px solid var(--line); }
+.hero .zoom { position: absolute; inset: 0; }
+.hero img { height: 100%; object-fit: cover; }
 .hero.keep-left img { object-position: 0 50%; }
 .hero.diagram img { padding: 24px; object-fit: contain; }
 
@@ -114,20 +116,31 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--wire); outline-
 .specs dd { margin: 0; font-size: 20px; line-height: 1.3; }
 
 /* Every section is two equal columns, so all pictures come out the same size.
-   Plain section:   heading on the left, text on the right, pictures below in pairs.
-   class="beside":  heading and text on the left, first picture on the right.
+   Plain section:   heading, points in two columns, then pictures in pairs.
+   class="beside":  heading and points on the left, first picture on the right.
    Use "beside" when a section has an odd number of pictures. */
 .content section { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; align-items: start; padding: 44px var(--pad); border-top: 2px solid var(--line); }
-.content h2 { font-size: 34px; line-height: 1.1; font-weight: 700; }
-.beside h2 { margin-bottom: 14px; }
-.text > :last-child { margin-bottom: 0; }
+.content h2 { grid-column: 1 / -1; font-size: 34px; line-height: 1.1; font-weight: 700; }
+.beside h2 { margin-bottom: 24px; }
+.beside > table { margin-top: 0; }
+
+.points { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 40px; margin: 0; padding: 0; list-style: none; }
+.beside .points { grid-template-columns: minmax(0, 1fr); }
+.points li { position: relative; padding-left: 26px; line-height: 1.45; }
+.points li::before { content: ""; position: absolute; left: 0; top: 9px; width: 10px; height: 10px; background: var(--wire); }
 
 figure { margin: 0; }
+/* .zoom: click to see the whole picture (script.js) */
+.zoom { position: relative; cursor: zoom-in; }
+.zoom::after { content: ""; position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px; border: 1px solid var(--line); background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='%23f2eda1' stroke-width='2'%3E%3Cpath d='M19 9h6v6M25 9l-7 7M15 25H9v-6M9 25l7-7'/%3E%3C/svg%3E"); }
+.zoom:hover::after { border-color: var(--heading); }
+.portrait.zoom::after { display: none; }
+
 figure > a, figure > .chart { display: flex; align-items: center; aspect-ratio: 3 / 2; border: 1px solid var(--line); overflow: hidden; }
 figure > a img { height: 100%; object-fit: cover; }      /* photos fill the frame */
 figure > a img.whole { object-fit: contain; }            /* screenshots and layouts are shown whole */
 figure > a img.dark { object-fit: contain; background: #fff; }
-figure > .chart { padding: 16px; }
+figure > .chart { width: 100%; padding: 16px; background: none; color: inherit; font: inherit; }
 figcaption { margin-top: 10px; color: var(--muted); font-size: 17px; }
 table { width: 100%; margin: 20px 0 0; border-collapse: collapse; font-size: 20px; line-height: 1.3; }
 th, td { padding: 12px 14px; border: 1px solid var(--line); text-align: left; font-weight: 400; }
@@ -147,15 +160,16 @@ thead th { color: var(--muted); font-size: 17px; }
 .footer-table .email { font-size: 22px; overflow-wrap: anywhere; }
 
 /* ---------- Full-size picture viewer (script.js) ---------- */
-.viewer { width: 100vw; height: 100vh; max-width: none; max-height: none; padding: 24px; border: 0; background: rgba(0, 10, 24, 0.95); }
-.viewer img { width: 100%; height: 100%; object-fit: contain; }
+.viewer { width: 100vw; height: 100vh; max-width: none; max-height: none; padding: 24px; border: 0; background: #000a18; }
+.viewer-picture { width: 100%; height: 100%; cursor: zoom-out; }
+.viewer img, .viewer svg { width: 100%; height: 100%; object-fit: contain; }
 .viewer button { position: fixed; top: 16px; right: 16px; min-height: 44px; padding: 8px 18px; border: 2px solid var(--line); background: var(--bg); color: var(--heading); font: inherit; cursor: pointer; }
 
 /* ---------- Tablets: one column ---------- */
 @media (max-width: 860px) {
-  .overview, .content section { grid-template-columns: minmax(0, 1fr); }
+  .overview, .content section, .points { grid-template-columns: minmax(0, 1fr); }
   .hero { border-right: 0; border-bottom: 2px solid var(--line); }
-  .content section { gap: 20px; }
+  .content section { gap: 24px; }
 }
 
 /* ---------- Phones ---------- */

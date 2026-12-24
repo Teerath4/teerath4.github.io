@@ -38,7 +38,9 @@
       </header>
       <div class="overview">
         <div class="hero keep-left">
-          <img alt="Illustration of a six-pulse rectifier with its three-phase supply" height="1008" src="images/ill_rect_wide.webp" width="1800"/>
+          <a class="zoom" href="images/ill_rect_wide.webp">
+            <img alt="Illustration of a six-pulse rectifier with its three-phase supply" height="1008" src="images/ill_rect_wide.webp" width="1800"/>
+          </a>
         </div>
         <aside class="specs">
           <h2>Specifications</h2>
@@ -81,61 +83,46 @@
       <main class="content">
         <section id="scope">
           <h2>The work</h2>
-          <div class="text">
-            <p>High-current supplies turn three-phase AC into DC, and distort the grid current as they do it. I studied how much, and how to reduce it.</p>
-          </div>
+          <ul class="points">
+            <li>High-current supplies turn three-phase AC into DC, and distort the grid current as they do it.</li>
+            <li>I studied how much distortion a six-pulse converter causes, and how to reduce it.</li>
+            <li>The work covered theory, simulation and a small hardware circuit.</li>
+            <li>It was my first look at high-current power electronics in a national lab.</li>
+          </ul>
         </section>
 
         <section id="theory" class="beside">
           <div class="text">
             <h2>Theory and simulation</h2>
-            <p>I derived the distortion of a six-pulse converter from first principles with Fourier analysis, which gives 28.42%. A diode model in Simulink agreed to within 5%.</p>
+            <ul class="points">
+              <li>I derived the distortion from first principles, using Fourier analysis of the line current.</li>
+              <li>That gives a total harmonic distortion of 28.42%.</li>
+              <li>I then built a six-pulse diode rectifier in Simulink.</li>
+              <li>The simulation agreed with the theory to within 5%.</li>
+            </ul>
           </div>
           <figure>
-            <div class="chart">
-              <svg viewbox="0 0 630 268" role="img" aria-label="Harmonics 5, 7, 11, 13, 17 and 19 at 20, 14.3, 9.1, 7.7, 5.9 and 5.3 percent of the fundamental">
-                <line stroke="#27405e" x1="44" x2="620" y1="230" y2="230"></line>
-                <text fill="#a9b4c2" font-size="17" text-anchor="end" x="36" y="236">0%</text>
-                <line stroke="#27405e" x1="44" x2="620" y1="140" y2="140"></line>
-                <text fill="#a9b4c2" font-size="17" text-anchor="end" x="36" y="146">10%</text>
-                <line stroke="#27405e" x1="44" x2="620" y1="50" y2="50"></line>
-                <text fill="#a9b4c2" font-size="17" text-anchor="end" x="36" y="56">20%</text>
-                <rect fill="#f2eda1" height="180.0" width="52" x="66" y="50.0"></rect>
-                <text fill="#d9dee6" font-size="18" text-anchor="middle" x="92" y="42.0">20.0</text>
-                <text fill="#d9dee6" font-size="18" text-anchor="middle" x="92" y="255">5th</text>
-                <rect fill="#f2eda1" height="128.6" width="52" x="159" y="101.4"></rect>
-                <text fill="#d9dee6" font-size="18" text-anchor="middle" x="185" y="93.4">14.3</text>
-                <text fill="#d9dee6" font-size="18" text-anchor="middle" x="185" y="255">7th</text>
-                <rect fill="#f2eda1" height="81.8" width="52" x="252" y="148.2"></rect>
-                <text fill="#d9dee6" font-size="18" text-anchor="middle" x="278" y="140.2">9.1</text>
-                <text fill="#d9dee6" font-size="18" text-anchor="middle" x="278" y="255">11th</text>
-                <rect fill="#f2eda1" height="69.2" width="52" x="345" y="160.8"></rect>
-                <text fill="#d9dee6" font-size="18" text-anchor="middle" x="371" y="152.8">7.7</text>
-                <text fill="#d9dee6" font-size="18" text-anchor="middle" x="371" y="255">13th</text>
-                <rect fill="#f2eda1" height="52.9" width="52" x="438" y="177.1"></rect>
-                <text fill="#d9dee6" font-size="18" text-anchor="middle" x="464" y="169.1">5.9</text>
-                <text fill="#d9dee6" font-size="18" text-anchor="middle" x="464" y="255">17th</text>
-                <rect fill="#f2eda1" height="47.4" width="52" x="531" y="182.6"></rect>
-                <text fill="#d9dee6" font-size="18" text-anchor="middle" x="557" y="174.6">5.3</text>
-                <text fill="#d9dee6" font-size="18" text-anchor="middle" x="557" y="255">19th</text>
-              </svg>
-            </div>
+            <button aria-label="Expand the chart" class="zoom chart" type="button"> <svg aria-label="Harmonics 5, 7, 11, 13, 17 and 19 at 20, 14.3, 9.1, 7.7, 5.9 and 5.3 percent of the fundamental" role="img" viewbox="0 0 630 268"> <line stroke="#27405e" x1="44" x2="620" y1="230" y2="230"></line> <text fill="#a9b4c2" font-size="17" text-anchor="end" x="36" y="236">0%</text> <line stroke="#27405e" x1="44" x2="620" y1="140" y2="140"></line> <text fill="#a9b4c2" font-size="17" text-anchor="end" x="36" y="146">10%</text> <line stroke="#27405e" x1="44" x2="620" y1="50" y2="50"></line> <text fill="#a9b4c2" font-size="17" text-anchor="end" x="36" y="56">20%</text> <rect fill="#f2eda1" height="180.0" width="52" x="66" y="50.0"></rect> <text fill="#d9dee6" font-size="18" text-anchor="middle" x="92" y="42.0">20.0</text> <text fill="#d9dee6" font-size="18" text-anchor="middle" x="92" y="255">5th</text> <rect fill="#f2eda1" height="128.6" width="52" x="159" y="101.4"></rect> <text fill="#d9dee6" font-size="18" text-anchor="middle" x="185" y="93.4">14.3</text> <text fill="#d9dee6" font-size="18" text-anchor="middle" x="185" y="255">7th</text> <rect fill="#f2eda1" height="81.8" width="52" x="252" y="148.2"></rect> <text fill="#d9dee6" font-size="18" text-anchor="middle" x="278" y="140.2">9.1</text> <text fill="#d9dee6" font-size="18" text-anchor="middle" x="278" y="255">11th</text> <rect fill="#f2eda1" height="69.2" width="52" x="345" y="160.8"></rect> <text fill="#d9dee6" font-size="18" text-anchor="middle" x="371" y="152.8">7.7</text> <text fill="#d9dee6" font-size="18" text-anchor="middle" x="371" y="255">13th</text> <rect fill="#f2eda1" height="52.9" width="52" x="438" y="177.1"></rect> <text fill="#d9dee6" font-size="18" text-anchor="middle" x="464" y="169.1">5.9</text> <text fill="#d9dee6" font-size="18" text-anchor="middle" x="464" y="255">17th</text> <rect fill="#f2eda1" height="47.4" width="52" x="531" y="182.6"></rect> <text fill="#d9dee6" font-size="18" text-anchor="middle" x="557" y="174.6">5.3</text> <text fill="#d9dee6" font-size="18" text-anchor="middle" x="557" y="255">19th</text> </svg> </button>
             <figcaption>Ideal line-current harmonics of a six-pulse converter, as a share of the fundamental. Adding them up to the 19th gives 28.42%.</figcaption>
           </figure>
         </section>
 
         <section id="filters">
           <h2>Filters</h2>
-          <div class="text">
-            <p>I simulated several passive filter layouts and compared how well each one cut the harmonics.</p>
-          </div>
+          <ul class="points">
+            <li>I simulated several passive filter layouts on the rectifier.</li>
+            <li>I compared how well each one cut the harmonics.</li>
+          </ul>
         </section>
 
         <section id="cutoff">
           <h2>Charging cut-off circuit</h2>
-          <div class="text">
-            <p>A separate hardware task: an LM741 comparator driving a relay, which disconnects the rectifier once the capacitor bank reaches its target voltage.</p>
-          </div>
+          <ul class="points">
+            <li>A separate hardware task: stop a capacitor bank from overcharging.</li>
+            <li>An LM741 op-amp compares the capacitor voltage with a target.</li>
+            <li>At the target, it switches a relay.</li>
+            <li>The relay disconnects the rectifier automatically.</li>
+          </ul>
         </section>
       </main>
       <a class="next" href="index.html">Back to all work</a>
